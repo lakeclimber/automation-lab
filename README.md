@@ -1,33 +1,29 @@
-<img src="johannes-portrait.jpg" alt="Johannes Wong" width="175" align="right">
+# Lakeclimber Automation Lab
 
-# Johannes Wong · Lakeclimber Automation Lab
+**Johannes Wong · BSc (Hons) Agricultural Science at UTAR**
 
-Agricultural Science undergraduate at UTAR. I build practical, local-first tools that connect data, field interests and everyday workflows.
+I see a problem. I build a solution. I want solutions to be simple and free, and to help other students build their own using free AI.
 
-[**Explore my portfolio**](https://lakeclimber.github.io/automation-lab/) · [LinkedIn](https://www.linkedin.com/in/johannes-wong-66ab38345/) · [Instagram](https://www.instagram.com/lakeclimber/)
+[**Personal portfolio and real project evidence**](https://lakeclimber.github.io/) · [LinkedIn](https://www.linkedin.com/in/johannes-wong-66ab38345/) · [Instagram](https://www.instagram.com/lakeclimber/)
 
-<br clear="right">
+## Three problems, three tools
 
-![Illustrated project map: Reel analytics, REXPORT and the Telegram librarian](project-map.svg)
-
-## Three projects
-
-| Project | What I built | Evidence and status |
+| Problem | What I built | Evidence and status |
 |---|---|---|
-| Reel Logger | Python time-series collection, validation, dashboard and watchdog | Nearly 5 million Reel views; actual logs and forecast tests, with missing intervals documented |
-| REXPORT Plus | Chrome extension for intentionally selected local-first archives | [Version 1.6.66 live on Chrome Web Store](https://chromewebstore.google.com/detail/rexport-plus/ddfikpadidhiimlhbfjpmoefdjfimodo) |
-| Personal media librarian | USB-to-private-Telegram archive with hash deduplication and searchable OCR | 4,000+ original file receipts in the trial; full-device backup and independent restore gates remain in progress |
+| My viral chicken Reel wasn't being logged | Reel Logger: timestamped Python collection, data validation and a dashboard | **5,045,109 observed views** as of 23 Dec 2026, 17:53:13 MYT; 1,962 readings. Twenty gaps longer than three minutes remain unconnected. [Actual chart](reel-actual-views.png). Dated observation, not a live counter or forecast. |
+| Useful messages were hard to organize for AI | REXPORT Plus: deliberate, user-selected local-first archive and export | [Published Chrome Web Store listing, v1.6.66](https://chromewebstore.google.com/detail/rexport-plus/ddfikpadidhiimlhbfjpmoefdjfimodo); clean-install and archive-preserving upgrade checks. Actual isolated offline test: [one selected synthetic chat document](rexport-selected-synthetic-chat.png) produced a [verified handoff](rexport-generated-synthetic-handoff.txt) with an unrelated document excluded. No provider submission. |
+| Keeping original files searchable can mean paying for storage | Winnie Library: existing Mac + Telegram, local OCR and hash-based deduplication | **6,000+ original-file upload receipts verified**, 23 Dec 2026 snapshot. [Actual isolated chicken search](winnie-chicken-search.png) returned one verified match in a four-record demo catalogue. Byte-for-byte restore pilots passed; the full-device trial is ongoing and not every file has been independently restored. Designed without a new paid storage subscription or per-file AI charge, not a promise of unlimited storage. |
 
-## Try the workshop demo
+## Learn the method for free
 
-![Synthetic view-count example with a five-minute missing interval, no fabricated intermediate readings](demo-chart.svg)
+Try the [optional browser debugging lesson](https://lakeclimber.github.io/automation-lab/#debugging-lab). Diagnose a synthetic counter reversal, compare the rejected reading with the verified source, and validate the repaired data before accepting it.
 
-Download `demo.py` and `synthetic_views.csv` to the same folder, then run:
+For the offline version, download [demo.py](demo.py) and [synthetic_views.csv](synthetic_views.csv) into the same folder and run:
 
 ```bash
 python3 demo.py
 ```
 
-The offline exercise validates a time series and demonstrates SHA-256 content deduplication. No network requests, accounts, private files or credentials are used. Graphics show illustrated concepts and synthetic demo data, not fabricated product screenshots.
+The exercise uses only synthetic data, preserves missing intervals, and teaches validation and SHA-256 deduplication. It needs no paid AI, signup, network requests, or personal data.
 
-No private conversations, private phone media, credentials, extension source or raw account exports are included. See the [live portfolio](https://lakeclimber.github.io/automation-lab/) for limitations and case studies.
+No private conversations, private phone media, credentials, private extension source or raw account exports are included in this repository. The portfolio distinguishes actual results, isolated demos, and experimental prototypes.
