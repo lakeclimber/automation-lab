@@ -1012,6 +1012,244 @@ h3{
 .lab-caption{border-top:1px solid var(--paper-line);padding:15px 26px;color:var(--paper-muted);font-size:13px}
 @media(max-width:860px){.project-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.project-index a{padding:10px;min-height:48px;font-size:12.5px}.lab-head{grid-template-columns:1fr;padding:20px}.lab-grid{grid-template-columns:1fr}.lab-panel{padding:20px}.lab-panel+.lab-panel{border-left:0;border-top:1px solid var(--paper-line)}.lab-caption{padding:14px 20px}.lab{scroll-margin-top:104px;margin-top:28px}}
 @media(prefers-reduced-motion:reduce){.reading-progress{display:none}}
+
+/* FIELD BOOK — a contrasting typographic editorial direction, not a different product. */
+:root{
+ --forest:#142c23;--forest-deep:#10231c;--forest-surface:#1e3b30;--forest-line:rgba(246,244,230,.19);--forest-line-strong:rgba(246,244,230,.34);
+ --forest-ink:#f7f3e8;--forest-muted:#d0d9cc;--paper:#f8f4e9;--paper-surface:#fffdf5;--paper-line:#d3d7c8;--paper-line-strong:#aeb9a7;--paper-ink:#173227;--paper-muted:#4a6153;--accent:#b2432c;--accent-bright:#edaf8a;--accent-deep:#9e3726;--sage:#b8d58f;
+ --radius-lg:4px;--radius-md:4px;--radius-sm:4px
+}
+body{background:var(--paper);color:var(--paper-ink)}
+.container,nav{max-width:1320px;padding-left:36px;padding-right:36px}
+header{background:rgba(248,244,233,.96);border-color:var(--paper-line);color:var(--paper-ink)}
+header.is-scrolled{background:rgba(248,244,233,.98);border-color:var(--paper-line-strong)}
+.brand{color:var(--paper-ink);letter-spacing:1.4px;min-height:44px}
+.nav-links a,.nav-links a[aria-current="location"]{color:var(--paper-ink);background:none;border-radius:0}
+.nav-links a:hover,.nav-links a[aria-current="location"]{background:#e6e9dc;color:#173227}
+.reading-progress span{background:var(--accent)}
+.hero{background:var(--paper);color:var(--paper-ink);padding:28px 0 0;border:0}
+.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.95fr);gap:56px;align-items:center;padding-bottom:44px}
+.cover-index{display:flex;justify-content:space-between;gap:10px;padding:0 0 11px;border-bottom:1px solid var(--paper-line-strong);font:700 10px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:1.5px;color:var(--accent-deep)}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.068em;font-size:clamp(72px,8.8vw,126px);line-height:.81;margin:25px 0 14px;color:var(--paper-ink)}
+.hero h1 span{display:block;font-style:italic;letter-spacing:-.075em;margin-top:7px}
+.hero-identity{font-size:16px;line-height:1.4;color:var(--paper-ink);margin-top:10px;font-weight:700}
+.cover-thesis{font-family:Georgia,"Times New Roman",serif;font-size:clamp(27px,3.2vw,43px);line-height:1.04;letter-spacing:-.04em;margin-top:23px;color:var(--accent-deep)}
+.hero-mission{font-size:15.5px;line-height:1.55;color:var(--paper-muted);margin-top:15px;max-width:58ch}
+.hero-contacts{margin-top:17px;gap:8px}
+.hero-contacts a{color:var(--paper-ink);background:transparent;border:1px solid var(--paper-line-strong);border-radius:3px}
+.hero-contacts a:hover{background:#e8ecdf;border-color:#859780}
+.hero-actions{margin-top:12px;gap:8px}
+.hero .btn-accent{background:var(--paper-ink);color:var(--paper);border-color:var(--paper-ink)}
+.hero .btn-ghost-light{border:1px solid var(--paper-line-strong);background:none;color:var(--paper-ink)}
+.btn{border-radius:3px}
+.hero-photo-frame{border-radius:3px;box-shadow:none;border:1px solid var(--paper-line-strong);background:#d7dfc9}
+.hero-photo-frame::after{display:none}
+.hero-photo{aspect-ratio:4/5;width:100%;height:auto;object-position:36% 42%}
+.hero-photo-caption{font:500 10px/1.5 ui-monospace,SFMono-Regular,monospace;color:var(--paper-muted);letter-spacing:.4px;margin-top:11px;text-transform:uppercase}
+.hero-photo-caption b{color:var(--accent-deep)}
+.proof-strip{background:var(--forest);color:var(--forest-ink);border-top:0;padding:22px 0 26px}
+.proof-kicker{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--forest-line);padding-bottom:10px;color:#f1b394;font:700 11px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:1.4px}
+.proof-kicker span{color:var(--forest-muted);letter-spacing:.2px;font-weight:500;text-transform:none}
+.proof-cell{padding:20px 24px 0 0}
+.proof-metric{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,5vw,75px);font-weight:400;letter-spacing:-.065em;line-height:.95;color:var(--forest-ink)}
+.proof-metric span{font-family:Georgia,"Times New Roman",serif;color:#ccdfaa;font-style:italic}
+.proof-metric .proof-dot{font-size:16px;font-style:normal;vertical-align:top;display:inline-block;margin:10px 0 0 5px;letter-spacing:0}
+.proof-detail{font-size:13px;line-height:1.45;margin-top:12px}
+.proof-detail strong{color:var(--forest-ink);font-weight:700}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(43px,5.9vw,76px);letter-spacing:-.06em;line-height:.97}
+.section-paper{padding:72px 0 76px}
+.editorial-header{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:44px}
+.editorial-header .eyebrow{margin-bottom:14px}
+.education-dossier{background:transparent;border:0;border-left:0;padding:12px 0 22px;border-bottom:1px solid var(--paper-line-strong)}
+.education-dossier h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(29px,3.8vw,46px);line-height:.99;letter-spacing:-.05em;margin-top:13px}
+.dossier-org{margin-top:14px}
+.education-dossier p{font-size:15px}
+.ledger-content h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:26px;letter-spacing:-.025em}
+.ledger-content p{font-size:15px}
+.awards-grid{border-left:0;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}
+.award-entry{background:transparent;border-right:0;padding:18px 0 20px}
+.award-entry strong{font-size:16px}
+.award-entry span{font-size:14px}
+.award-entry.award-wide{grid-column:auto}
+.award-context{border-radius:3px}
+.section-projects{background:var(--forest);padding:76px 0}
+.section-projects .editorial-header h2{color:var(--forest-ink)}
+.project-index{gap:0;margin-top:18px;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--forest-line);border-bottom:1px solid var(--forest-line)}
+.project-index a{border:0;border-right:1px solid var(--forest-line);border-radius:0;padding:14px 12px}
+.project-index a:last-child{border-right:none}
+.project-band,.project-band:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"head body" "media media" "details details";gap:20px 48px;padding:44px 0 52px}
+.project-head{align-self:start;padding:0}
+.case-number{font:650 11px/1.4 ui-monospace,SFMono-Regular,monospace;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent-bright);padding-bottom:10px}
+.project-head h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(40px,6vw,69px);letter-spacing:-.052em;line-height:.92}
+.project-status{font-size:11px;margin:3px 0 12px}
+.project-body{align-self:center}
+.project-body p{font-size:17px;line-height:1.5}
+.project-body .proof-note{font-size:14px}
+.project-action{margin-top:16px}
+.proof-note{background:transparent;border-left:2px solid var(--accent-bright);border-radius:0;padding:2px 0 2px 13px}
+.project-media figure>a img{max-height:none;object-fit:contain;background:#eaf0e8}
+.project-media figure>a{border-radius:3px}
+.project-media figcaption{font-size:13px}
+#reel .project-media figure>a img{max-height:650px}
+#telegram .project-media figure>a img{max-height:620px}
+#atlas.project-band{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"head media" "body media";column-gap:44px}
+#atlas .project-media img{max-height:540px}
+.project-details{margin-top:2px}
+.project-details summary{font-size:15px}
+.section-workshop{background:var(--paper);padding:76px 0}
+.workshop-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.workshop-kit,.lab{border-radius:3px}
+.lab-head{background:#e8eadb}
+.section-contact{background:var(--forest-deep)}
+@media(min-width:861px){
+ .hero-grid{max-height:none}
+ .hero-photo-frame{max-height:620px}
+ .hero-photo{height:clamp(490px,50vw,620px)}
+ .section-projects .project-band:not(#atlas) .project-media figure>a{width:100%}
+}
+@media(max-width:860px){
+ .container,nav{padding-inline:20px}
+ nav{padding-block:4px}
+ .brand{font-size:11px;min-height:32px}
+ .nav-links{flex-wrap:nowrap;justify-content:space-between;margin:0;gap:0}
+ .nav-links a{min-height:44px;padding:0 9px;font-size:12.5px}
+ section,article[id],.lab{scroll-margin-top:95px}
+ .hero{padding:17px 0 0}
+ .hero-grid{grid-template-columns:minmax(0,1fr);gap:18px;padding-bottom:19px}
+ .cover-index{font-size:9px;letter-spacing:.8px}
+ .hero h1{font-size:clamp(48px,13vw,80px);line-height:.88;margin:17px 0 5px}
+ .hero h1 span{display:inline;font-style:italic;margin:0;letter-spacing:-.065em}
+ .hero-identity{margin-top:9px;font-size:14.5px}
+ .cover-thesis{margin-top:13px;font-size:30px;line-height:1.02}
+ .desktop-break{display:none}
+ .hero-mission{font-size:14px;line-height:1.48;margin-top:9px}
+ .hero-contacts{margin-top:12px;gap:6px}
+ .hero-contacts a{font-size:13px}
+ .hero-actions{margin-top:8px;gap:6px}
+ .hero-actions .btn{font-size:13px}
+ .hero-photo{aspect-ratio:16/10;object-position:32% 36%}
+ .hero-photo-caption{flex-direction:row;font-size:9px;gap:8px;line-height:1.3}
+ .proof-strip{padding:16px 0 19px}
+ .proof-kicker{font-size:10px;letter-spacing:.6px}
+ .proof-strip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+ .proof-cell{padding:13px 8px 0 0;border-bottom:0;border-right:1px solid var(--forest-line)}
+ .proof-cell:not(:first-child){padding:13px 8px 0}
+ .proof-cell:last-child{border-right:0;padding-right:0}
+ .proof-metric{font-size:clamp(26px,7.7vw,48px)}
+ .proof-metric .proof-dot{font-size:9px;margin:4px 0 0 2px}
+ .proof-detail{font-size:10.5px;margin-top:7px;line-height:1.4}
+ .proof-detail strong{display:block}
+ h2{font-size:45px}
+ .section-paper,.section-projects,.section-workshop{padding:40px 0}
+ .editorial-header,.background-layout,.workshop-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .education-dossier{padding:4px 0 22px}
+ .education-dossier h3{font-size:33px}
+ .ledger-content h3{font-size:24px}
+ .awards-block{margin-top:30px;padding-top:25px}
+ .awards-grid{grid-template-columns:minmax(0,1fr);gap:0;border:0}
+ .award-entry{border-top:1px solid var(--paper-line);border-bottom:0;padding:15px 0}
+ .award-entry:last-child{border-bottom:1px solid var(--paper-line)}
+ .award-entry strong{font-size:15px}
+ .award-entry span{font-size:14px}
+ .project-index{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+ .project-index a{border-bottom:1px solid var(--forest-line);padding:10px 8px}
+ .project-index a:nth-child(2){border-right:0}
+ .project-index a:nth-child(n+3){border-bottom:0}
+ .project-band,.project-band:nth-child(even),#atlas.project-band{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "body" "media" "details";gap:14px;padding:28px 0 36px}
+ #atlas.project-band{grid-template-areas:"head" "body" "media"}
+ .project-head h3{font-size:42px}
+ .case-number{padding-bottom:6px}
+ .project-status{margin:0 0 8px}
+ .project-body p{font-size:15px}
+ .project-media figcaption{font-size:13px}
+ .project-details summary{font-size:14px}
+ .workshop-kit{padding:20px}
+}
+@media(max-width:390px){.container,nav{padding-inline:16px}.hero h1{font-size:45px}.nav-links a{padding-inline:7px}.cover-index{font-size:8.5px}.hero-photo-caption{font-size:8px}.proof-metric{font-size:28px}.proof-detail{font-size:10px}.proof-cell:nth-child(2){padding-inline:6px}.hero-actions .btn{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.reading-progress{display:none}}
+
+
+@media(min-width:861px){
+.hero{padding-top:24px}.hero-grid{padding-bottom:30px;gap:48px}.hero h1{font-size:clamp(70px,8.2vw,106px);margin-top:20px;margin-bottom:8px}.hero-photo-frame{max-height:532px}.hero-photo{height:clamp(490px,44vw,532px)}.cover-thesis{margin-top:17px}.hero-mission{margin-top:12px}.hero-contacts{margin-top:13px}.proof-strip{padding:17px 0 21px}.proof-metric{font-size:clamp(40px,4.7vw,68px)}.proof-detail{margin-top:8px}
+}
+@media(max-width:860px){.hero-grid{gap:13px;padding-bottom:15px}.hero-photo{aspect-ratio:16/9}.hero-photo-caption{margin-top:8px}.hero-mission{font-size:13.5px}.cover-thesis{font-size:28px}.proof-strip{padding:12px 0 15px}.proof-kicker{padding-bottom:8px}.proof-cell{padding-top:10px}.proof-cell:not(:first-child){padding-top:10px}}
+
+/* V3 visual hierarchy — single focal story with differentiated secondary proof. */
+.hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"lead media" "tail media";grid-template-rows:auto auto;column-gap:56px;row-gap:6px;align-items:center}
+.hero-copy{grid-area:lead;align-self:end}
+.hero-media{grid-area:media;align-self:center}
+.hero-tail{grid-area:tail;align-self:start}
+.hero h1{font-size:clamp(70px,8vw,104px);margin-top:17px;margin-bottom:5px}
+.cover-thesis{font-size:clamp(27px,3vw,42px);margin-top:14px}
+.hero-contacts{margin-top:10px;gap:20px}
+.hero-contacts a{padding:0;color:var(--paper-ink);border:0;background:transparent;border-radius:0;border-bottom:1px solid var(--paper-line-strong);min-height:44px;justify-content:flex-start}
+.hero-contacts a:hover{background:none;color:var(--accent-deep);border-color:var(--accent-deep)}
+.hero-tail .hero-mission{margin-top:4px;line-height:1.48}
+.hero-actions{margin-top:6px;gap:18px;display:flex}
+.hero-actions .btn{padding:0;min-height:44px;justify-content:flex-start;color:var(--paper-ink);background:none;border:0;border-radius:0;border-bottom:1px solid var(--paper-line-strong);font-size:14px;font-weight:700}
+.hero-actions .btn:hover{color:var(--accent-deep);background:none}
+.hero-photo-frame{max-height:none}
+.hero-photo{aspect-ratio:1/1;height:auto;object-position:34% 40%}
+.proof-strip{padding:21px 0 25px}
+.proof-feature{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:32px;align-items:start;padding-top:18px}
+.proof-story{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+.proof-photo{min-width:0}
+.proof-photo a{display:block;overflow:hidden;border:1px solid var(--forest-line-strong);border-radius:3px}
+.proof-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 52%;display:block}
+.proof-photo figcaption{font:500 9px/1.4 ui-monospace,SFMono-Regular,monospace;color:var(--forest-muted);margin-top:6px;text-transform:uppercase;letter-spacing:.5px}
+.proof-story .proof-metric{font-family:Georgia,"Times New Roman",serif;font-size:clamp(60px,7vw,97px);font-weight:400;line-height:.82;letter-spacing:-.06em}
+.proof-story h2{font-family:Georgia,"Times New Roman",serif;font-size:29px;line-height:1.03;font-weight:400;letter-spacing:-.03em;margin-top:10px}
+.proof-story p{font-size:14px;line-height:1.48;color:var(--forest-muted);margin-top:7px}
+.proof-story .proof-date{font-size:11px}
+.proof-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:1px}
+.proof-links a{min-height:44px;display:inline-flex;align-items:center;color:#e5f0c9;font-size:13px;font-weight:700}
+.proof-secondary{border-left:1px solid var(--forest-line);padding-left:30px}
+.proof-secondary-item{padding:10px 0 13px;border-bottom:1px solid var(--forest-line)}
+.proof-secondary-item:last-child{border-bottom:0;padding-bottom:0}
+.proof-secondary-kicker{color:var(--accent-bright);font:650 10px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.9px}
+.proof-secondary-head{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:26px;line-height:1.04;letter-spacing:-.025em;margin-top:5px}
+.proof-secondary p{font-size:13px;line-height:1.4;color:var(--forest-muted)}
+.proof-secondary a{color:#e5f0c9;min-height:44px;display:inline-flex;align-items:center;font-weight:650}
+@media(min-width:861px){
+  .hero-grid{padding-bottom:28px}
+  .hero-photo-frame{max-height:510px}
+  .hero-photo{height:clamp(420px,42vw,510px)}
+}
+@media(max-width:860px){
+ .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"lead" "media" "tail";gap:12px;padding-bottom:16px}
+ .hero-copy,.hero-media,.hero-tail{order:initial}
+ .hero h1{font-size:clamp(43px,12vw,75px);margin:15px 0 3px}
+ .hero-identity{margin-top:6px}
+ .cover-thesis{font-size:27px;margin-top:9px}
+ .hero-contacts{display:flex;justify-content:space-between;gap:8px;margin-top:5px}
+ .hero-contacts a{font-size:13px;min-height:44px;min-width:44px;padding:0}
+ .hero-photo{aspect-ratio:16/10;object-position:35% 37%;height:auto}
+ .hero-photo-caption{margin-top:5px}
+ .hero-tail .hero-mission{font-size:14px;line-height:1.45;margin-top:0}
+ .hero-actions{display:flex;justify-content:space-between;margin-top:2px;gap:12px}
+ .hero-actions .btn{width:auto;min-height:44px;font-size:13px}
+ .proof-strip{padding:13px 0 20px}
+ .proof-feature{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:13px}
+ .proof-story{grid-template-columns:104px minmax(0,1fr);gap:13px;align-items:start}
+ .proof-story .proof-metric{font-size:54px}
+ .proof-story h2{font-size:22px;margin-top:6px}
+ .proof-story p{font-size:12.5px;margin-top:5px}
+ .proof-photo img{aspect-ratio:3/4;object-position:50% 54%}
+ .proof-photo figcaption{font-size:8.5px;letter-spacing:.25px}
+ .proof-links{gap:10px}
+ .proof-links a{font-size:12px;min-height:44px}
+ .proof-secondary{padding-left:0;border-left:0;border-top:1px solid var(--forest-line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px}
+ .proof-secondary-item{border-bottom:0;padding:14px 0 0}
+ .proof-secondary-item:first-child{border-right:1px solid var(--forest-line);padding-right:12px}
+ .proof-secondary-kicker{font-size:9px;letter-spacing:.4px}
+ .proof-secondary-head{font-size:20px}
+ .proof-secondary p{font-size:12px}
+ .proof-secondary a{font-size:12px}
+}
+@media(max-width:390px){.hero h1{font-size:43px}.cover-thesis{font-size:26px}.hero-actions .btn{font-size:12.5px}.proof-story{grid-template-columns:96px minmax(0,1fr);gap:12px}.proof-story h2{font-size:21px}}
+
+.proof-secondary a{display:flex;align-items:center;min-height:44px;width:max-content;max-width:100%}
+.backup-count{display:block;color:var(--forest-ink);font-weight:700;margin-bottom:3px}
 </style>
 </head>
 <body>
@@ -1034,18 +1272,14 @@ h3{
     <div class="container">
       <div class="hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow">UTAR Agricultural Science · Fieldwork &amp; Software</div>
-          <h1>Johannes Wong</h1>
+          <div class="cover-index"><span>THE FIELD BOOK</span><span>JOHANNES WONG · 2026</span></div>
+          <h1>Johannes <span>Wong</span></h1>
           <p class="hero-identity">BSc (Hons) Agricultural Science <span class="nowrap">· UTAR</span></p>
-          <p class="hero-mission">I’m interested in biology, fieldwork and practical software. My goal is to help students build useful things with free AI, troubleshoot real problems, and verify their results.</p>
-          <div class="hero-actions">
-            <a class="btn btn-accent" href="#learn">Learn by doing</a>
-            <a class="btn btn-ghost-light" href="#projects">Inspect projects</a>
-          </div>
+          <div class="cover-thesis">I study living systems.<br>I build practical tools.</div>
           <div class="hero-contacts" aria-label="Public profile links">
-            <a href="https://github.com/lakeclimber">GitHub</a>
-            <a href="https://www.linkedin.com/in/johannes-wong-66ab38345/">LinkedIn</a>
-            <a href="https://www.instagram.com/lakeclimber/">Instagram</a>
+            <a href="https://github.com/lakeclimber">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/johannes-wong-66ab38345/">LinkedIn ↗</a>
+            <a href="https://www.instagram.com/lakeclimber/">Instagram ↗</a>
           </div>
         </div>
         <div class="hero-media">
@@ -1053,26 +1287,33 @@ h3{
             <img class="hero-photo" src="johannes-cactus.jpg" alt="Johannes Wong examining barrel cacti outdoors in sunlight" width="1080" height="810">
           </div>
           <div class="hero-photo-caption">
-            <span>Fieldwork, outdoors &amp; practical local-first tools.</span>
+            <span><b>FIELD NOTES / 01</b> · Outdoors</span>
             <span>Kampar, Malaysia · Singapore</span>
           </div>
         </div>
+        <div class="hero-tail">
+          <p class="hero-mission">At TAIGU, I support campus e-bike operations. My goal is to help students build useful tools with free AI, troubleshoot failures, and verify their work.</p>
+          <div class="hero-actions"><a class="btn btn-accent" href="#experience">Explore my background ↓</a><a class="btn btn-ghost-light" href="#learn">Try the workshop →</a></div>
+        </div>
       </div>
     </div>
-    <div class="proof-strip" aria-label="Verified project milestones">
+    <div class="proof-strip" aria-label="Verified project evidence">
       <div class="container">
-        <div class="proof-strip-grid">
-          <div class="proof-cell">
-            <div class="proof-metric">5M+ views</div>
-            <div class="proof-detail">Original chicken Reel · first verified 23 Dec 2026</div>
+        <div class="proof-kicker">OBSERVATION → EVIDENCE <span>Three different outcomes.</span></div>
+        <div class="proof-feature">
+          <div class="proof-story">
+            <figure class="proof-photo"><a href="https://www.instagram.com/lakeclimber/reel/DhLKZkfR6aL/" aria-label="View original public chicken-feather Reel"><img src="public-viral-chicken.jpg" alt="Authentic public cover of Johannes Wong's chicken-feather waterproofing Reel" width="720" height="1280"></a><figcaption>Original public Reel cover</figcaption></figure>
+            <div class="proof-story-copy">
+              <div class="proof-metric">5M<span>+</span></div>
+              <h2>Views from a question about feathers.</h2>
+              <p>A chicken-feather waterproofing Reel became a data experiment. I built a Python logger to track its growth.</p>
+              <p class="proof-date">Original Reel · first verified 23 Dec 2026</p>
+              <div class="proof-links"><a href="https://www.instagram.com/lakeclimber/reel/DhLKZkfR6aL/">Original Reel ↗</a><a href="#reel">Measured results ↓</a></div>
+            </div>
           </div>
-          <div class="proof-cell">
-            <div class="proof-metric">5,000+ receipts</div>
-            <div class="proof-detail">Verified original file receipts · full-device backup still ongoing</div>
-          </div>
-          <div class="proof-cell">
-            <div class="proof-metric">1 Chrome extension</div>
-            <div class="proof-detail">REXPORT Plus · published on Chrome Web Store</div>
+          <div class="proof-secondary">
+            <div class="proof-secondary-item"><div class="proof-secondary-kicker">01 / SHIPPED PRODUCT</div><div class="proof-secondary-head">REXPORT Plus</div><p>Published Chrome extension. <a href="#rexport">See workspace ↗</a></p></div>
+            <div class="proof-secondary-item"><div class="proof-secondary-kicker">02 / VERIFIED BACKUP TRIAL</div><div class="proof-secondary-head">No paid storage subscription</div><p><strong class="backup-count">5,000+ verified original-file receipts.</strong> Existing Mac + Telegram; no per-file AI fees by design. Full-device backup ongoing. <a href="#telegram">Inspect gallery ↗</a></p></div>
           </div>
         </div>
       </div>
@@ -1083,8 +1324,8 @@ h3{
     <div class="container">
       <div class="editorial-header">
         <div>
-          <div class="eyebrow">Background &amp; Credentials</div>
-          <h2>Education, field experience &amp; honours.</h2>
+          <div class="eyebrow">01 / Observe · Background &amp; credentials</div>
+          <h2>Field science.<br> Real experience.</h2>
         </div>
         <p>Rooted in agricultural science, biology, veterinary care, and outdoor instruction — paired with practical software built to solve real problems.</p>
       </div>
@@ -1137,7 +1378,7 @@ h3{
       <div class="awards-block">
         <div class="awards-intro">
           <div>
-            <div class="eyebrow">Verified Recognition</div>
+            <div class="eyebrow">01B / Leadership, science &amp; outdoors</div>
             <h3>Selected awards &amp; outdoor qualifications</h3>
           </div>
         </div>
@@ -1145,7 +1386,7 @@ h3{
         <div class="awards-grid">
           <div class="award-entry">
             <strong>Scouting &amp; leadership</strong>
-            <span><b>Eagle Scout → Assistant Scoutmaster</b> · Troop 10 Singapore. Eagle rank 2020; Honor Scout and Scoutmaster training (2019); NYLT youth staff (2023).</span>
+            <span><b>Eagle Scout → former Assistant Scoutmaster</b> · Troop 10 Singapore. Eagle rank 2020; Honor Scout and Scoutmaster training (2019); NYLT youth staff (2023). No longer active in the troop.</span>
           </div>
           <div class="award-entry">
             <strong>National Youth Achievement Award (NYAA)</strong>
@@ -1195,10 +1436,10 @@ h3{
     <div class="container">
       <div class="editorial-header">
         <div>
-          <div class="eyebrow">Selected Work</div>
-          <h2>Software, data &amp; field prototypes.</h2>
+          <div class="eyebrow">02 / Build &amp; verify</div>
+          <h2>Four builds.<br> Real evidence.</h2>
         </div>
-        <p>Actual product screens, historic observations, and isolated video demonstrations. Inspect the evidence and open the engineering notes.</p>
+        <p>Each project started with a practical problem. The work is documented with real product screens, historic data and isolated demonstrations—not promises.</p>
       </div>
 
       <div class="project-index" aria-label="Jump to a project">
@@ -1208,8 +1449,8 @@ h3{
         <a href="#atlas"><span class="chapter-no">04</span> ATLAS <span class="chapter-arrow" aria-hidden="true">↓</span></a>
       </div>
       <div class="project-stream">
-        <article id="rexport" class="project-band">
-          <div class="project-head">
+        <article id="rexport" data-case="01" class="project-band">
+          <div class="project-head"><div class="case-number">01 / Make information usable</div>
             <div class="project-status">Published · Chrome Web Store</div>
             <h3>REXPORT Plus</h3>
           </div>
@@ -1240,8 +1481,8 @@ h3{
           </details>
         </article>
 
-        <article id="reel" class="project-band">
-          <div class="project-head">
+        <article id="reel" data-case="02" class="project-band">
+          <div class="project-head"><div class="case-number">02 / Measure what happens</div>
             <div class="project-status">Historic observations · Dec 2026</div>
             <h3>Reel Logger</h3>
           </div>
@@ -1272,8 +1513,8 @@ h3{
           </details>
         </article>
 
-        <article id="telegram" class="project-band">
-          <div class="project-head">
+        <article id="telegram" data-case="03" class="project-band">
+          <div class="project-head"><div class="case-number">03 / Keep what matters</div>
             <div class="project-status">Prototype · Verified backup trial</div>
             <h3>Telegram Library</h3>
           </div>
@@ -1287,8 +1528,8 @@ h3{
             </figure>
           </div>
           <div class="project-body">
-            <p>Private USB archive with metadata, OCR, deduplication, and a searchable photo gallery.</p>
-            <p class="proof-note">5,000+ verified original-file receipts; full-device backup still ongoing with large-file exceptions being evaluated.</p>
+            <p>Private USB archive using an existing Mac, Telegram, local OCR, deduplication, and a searchable photo gallery.</p>
+            <p class="proof-note"><strong class="backup-count">No paid storage subscription or per-file AI fees.</strong> 5,000+ verified original-file receipts; full-device backup still ongoing with large-file exceptions being evaluated.</p>
           </div>
           <details class="project-details">
             <summary>Watch real demo · engineering details</summary>
@@ -1303,8 +1544,8 @@ h3{
           </details>
         </article>
 
-        <article id="atlas" class="project-band experimental">
-          <div class="project-head">
+        <article id="atlas" data-case="04" class="project-band experimental">
+          <div class="project-head"><div class="case-number">04 / Learn what breaks</div>
             <div class="project-status">Experimental · Offline prototype</div>
             <h3>ATLAS</h3>
           </div>
@@ -1334,8 +1575,8 @@ h3{
     <div class="container">
       <div class="workshop-grid">
         <div class="workshop-copy">
-          <div class="eyebrow">Proposed Workshop · Learn by doing</div>
-          <h2>Build with free AI, troubleshoot &amp; test.</h2>
+          <div class="eyebrow">03 / Teach · Proposed workshop</div>
+          <h2>Use AI.<br>Check the work.</h2>
           <p>A proposed 90-minute hands-on workshop for students: build a small local utility with free AI, diagnose real failures, and verify outputs against synthetic data.</p>
           <ul class="workshop-list">
             <li>Scope a practical local tool from scratch with free AI assistance.</li>
@@ -1391,7 +1632,7 @@ h3{
     <div class="container">
       <div class="contact-grid">
         <div>
-          <div class="eyebrow">Work with me</div>
+          <div class="eyebrow">04 / Connect</div>
           <h2>Projects, workshops &amp; internships.</h2>
           <p>I’m interested in practical automation, agricultural technology, field research, and student-friendly workshops. I bring an agricultural science background, field interests, and an evidence-first approach to building tools.</p>
         </div>
