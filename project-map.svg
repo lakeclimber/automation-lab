@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="465" viewBox="0 0 1200 465">
+<title>Lakeclimber Automation Lab: three practical projects</title>
+<rect width="1200" height="465" rx="24" fill="#f4f1e7"/>
+<text x="38" y="42" font-family="Arial,sans-serif" font-size="17" fill="#315447" letter-spacing="3" font-weight="700">LAKECLIMBER / PROJECT LAB</text>
+<text x="38" y="82" fill="#182c26" font-family="Arial,sans-serif" font-size="34" font-weight="700">Build · Measure · Verify</text>
+<g font-family="Arial,sans-serif">
+<rect x="38" y="108" width="364" height="306" rx="17" fill="#fffdf8" stroke="#d8ded2"/>
+<rect x="55" y="125" width="330" height="132" rx="12" fill="#e2eedb"/>
+<path d="M76 232H365M76 232V144" fill="none" stroke="#92ac8a" stroke-width="2"/>
+<path d="M79 220L129 207L181 187L233 178L283 158L354 148" stroke="#24614a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#24614a"><circle cx="79" cy="220" r="5"/><circle cx="129" cy="207" r="5"/><circle cx="181" cy="187" r="5"/><circle cx="233" cy="178" r="5"/><circle cx="283" cy="158" r="5"/><circle cx="354" cy="148" r="5"/></g>
+<text x="58" y="288" font-size="14" letter-spacing="1.2" fill="#315447" font-weight="700">01 · DATA ENGINEERING</text><text x="58" y="323" font-size="28" fill="#182c26" font-weight="700">Reel Logger</text>
+<text x="58" y="352" font-size="18" fill="#53685b">Timestamped observations</text><text x="58" y="375" font-size="18" fill="#53685b">Gaps · forecasts · watchdog</text><text x="58" y="400" font-size="15" fill="#24614a" font-weight="700">NEARLY 5M REEL VIEWS</text>
+<rect x="418" y="108" width="364" height="306" rx="17" fill="#fffdf8" stroke="#d8ded2"/>
+<rect x="435" y="125" width="330" height="132" rx="12" fill="#e2edf6"/>
+<rect x="470" y="145" width="260" height="94" rx="8" fill="#fff" stroke="#6993b4" stroke-width="2"/><rect x="470" y="145" width="260" height="22" rx="8" fill="#5d87ae"/><circle cx="483" cy="156" r="3" fill="#fff"/><circle cx="494" cy="156" r="3" fill="#fff"/><rect x="486" y="178" width="70" height="45" rx="5" fill="#b5cce1"/><path d="M571 180h142M571 194h113M571 208h132M571 220h75" stroke="#8eacc8" stroke-width="4" stroke-linecap="round"/>
+<text x="438" y="288" font-size="14" letter-spacing="1.2" fill="#315447" font-weight="700">02 · BROWSER TOOLING</text><text x="438" y="323" font-size="28" fill="#182c26" font-weight="700">REXPORT Plus</text>
+<text x="438" y="352" font-size="18" fill="#53685b">User-selected local archive</text><text x="438" y="375" font-size="18" fill="#53685b">Capture · organise · review</text><text x="438" y="400" font-size="15" fill="#24614a" font-weight="700">CHROME STORE 1.6.66</text>
+<rect x="798" y="108" width="364" height="306" rx="17" fill="#fffdf8" stroke="#d8ded2"/>
+<rect x="815" y="125" width="330" height="132" rx="12" fill="#f0e4cb"/>
+<rect x="834" y="144" width="55" height="92" rx="10" fill="#bd8f4a"/><rect x="842" y="155" width="39" height="62" rx="3" fill="#fff8e9"/><circle cx="862" cy="226" r="4" fill="#fff8e9"/>
+<path d="M895 190H930" stroke="#99733d" stroke-width="4" stroke-dasharray="6 4"/><path d="M923 183L932 190 923 197" fill="none" stroke="#99733d" stroke-width="3"/>
+<rect x="941" y="148" width="180" height="84" rx="8" fill="#fff8e9" stroke="#bd8f4a" stroke-width="2"/><rect x="953" y="160" width="155" height="12" rx="5" fill="#ddc49a"/>
+<g fill="#d4b47d"><rect x="954" y="181" width="47" height="40" rx="4"/><rect x="1006" y="181" width="47" height="40" rx="4"/><rect x="1058" y="181" width="47" height="40" rx="4"/></g>
+<text x="818" y="288" font-size="14" letter-spacing="1.2" fill="#315447" font-weight="700">03 · FILE ENGINEERING</text><text x="818" y="323" font-size="28" fill="#182c26" font-weight="700">Media Library</text>
+<text x="818" y="352" font-size="18" fill="#53685b">USB → hash → private archive</text><text x="818" y="375" font-size="18" fill="#53685b">OCR search · original receipts</text><text x="818" y="400" font-size="15" fill="#24614a" font-weight="700">4,000+ VERIFIED TRIAL RECEIPTS</text>
+<text x="38" y="444" font-size="14" fill="#53685b">Illustrated project concepts · not actual product screenshots · no private data</text>
+</g></svg>
