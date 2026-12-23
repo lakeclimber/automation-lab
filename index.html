@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Johannes Wong — BSc (Hons) Agricultural Science at UTAR. Fieldwork, practical local-first software, verified product evidence, and a proposed student workshop.">
 <title>Johannes Wong | UTAR Agricultural Science &amp; Practical Software</title>
+<link rel="canonical" href="https://lakeclimber.github.io/automation-lab/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Johannes Wong | Agricultural Science &amp; Practical Software">
+<meta property="og:description" content="Fieldwork, practical software, genuine project evidence and lessons on building with free AI.">
+<meta property="og:url" content="https://lakeclimber.github.io/automation-lab/">
+<meta property="og:image" content="https://lakeclimber.github.io/automation-lab/johannes-cactus.jpg">
+<meta property="og:image:alt" content="Johannes Wong outdoors with barrel cacti">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --forest:#0e1d17;
@@ -971,9 +979,43 @@ h3{
 @media(max-width:420px){
   .nav-links a{padding:0 7px;font-size:12.5px}
 }
+
+/* Accessible reading progress, project chapter links and a real browser-based lab. */
+.skip-link{position:absolute;top:4px;left:12px;z-index:60;padding:10px 16px;background:var(--paper);color:var(--paper-ink);border-radius:8px;transform:translateY(-150%)}
+.skip-link:focus{transform:none}
+.reading-progress{height:2px;position:absolute;bottom:-1px;left:0;width:100%;pointer-events:none;background:transparent;overflow:hidden}
+.reading-progress span{display:block;height:100%;background:var(--accent-bright);transform:scaleX(0);transform-origin:left}
+.nav-links a[aria-current="location"]{color:var(--forest-ink);background:rgba(244,241,234,.1)}
+.project-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0 0}
+.project-index a{display:flex;align-items:center;gap:10px;min-height:58px;padding:12px 14px;border:1px solid var(--forest-line);border-radius:12px;text-decoration:none;color:var(--forest-ink);font-weight:650;font-size:14px;transition:background 180ms,border-color 180ms}
+.project-index a:hover{background:var(--forest-surface);border-color:var(--forest-line-strong)}
+.project-index .chapter-no{color:var(--accent-bright);font:600 12px ui-monospace,SFMono-Regular,monospace;flex:none}
+.project-index .chapter-arrow{margin-left:auto;color:var(--forest-muted)}
+.lab{scroll-margin-top:80px;margin-top:40px;border:1px solid var(--paper-line-strong);border-radius:var(--radius-lg);overflow:hidden;background:var(--paper-surface)}
+.lab-head{padding:22px 26px 18px;border-bottom:1px solid var(--paper-line);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.lab-head h3{font-size:24px;line-height:1.2;margin-top:4px}
+.lab-head p{color:var(--paper-muted);font-size:14px;margin-top:6px}
+.lab-tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--accent-deep);white-space:nowrap}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.lab-panel{padding:24px 26px;min-width:0}
+.lab-panel + .lab-panel{border-left:1px solid var(--paper-line)}
+.lab-panel h4{margin:0;font-size:17px;color:var(--paper-ink)}
+.lab-panel p{margin:8px 0 14px;color:var(--paper-muted);font-size:14px}
+.lab-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;text-align:left}
+.lab-table th,.lab-table td{border-bottom:1px solid var(--paper-line);padding:7px 5px}
+.lab-table th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--paper-muted)}
+.lab-table tr.gap td{background:#efe6d8;color:#623d21}
+.lab-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.lab-controls button{font:inherit;font-size:13px;min-height:44px;padding:10px 14px;border:1px solid var(--paper-line);border-radius:8px;cursor:pointer;background:var(--paper);color:var(--paper-ink);font-weight:650}
+.lab-controls button.primary{background:var(--forest);color:var(--forest-ink);border-color:var(--forest)}
+.lab-results{white-space:pre-wrap;overflow-wrap:anywhere;min-height:152px;margin:0;padding:14px;border-radius:10px;background:var(--forest-deep);color:#dcebd6;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+.lab-caption{border-top:1px solid var(--paper-line);padding:15px 26px;color:var(--paper-muted);font-size:13px}
+@media(max-width:860px){.project-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.project-index a{padding:10px;min-height:48px;font-size:12.5px}.lab-head{grid-template-columns:1fr;padding:20px}.lab-grid{grid-template-columns:1fr}.lab-panel{padding:20px}.lab-panel+.lab-panel{border-left:0;border-top:1px solid var(--paper-line)}.lab-caption{padding:14px 20px}.lab{scroll-margin-top:104px;margin-top:28px}}
+@media(prefers-reduced-motion:reduce){.reading-progress{display:none}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header id="site-header">
   <nav aria-label="Portfolio navigation">
     <a class="brand" href="#top">Johannes Wong</a>
@@ -984,9 +1026,10 @@ h3{
       <a href="#contact">Contact</a>
     </div>
   </nav>
+<div class="reading-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
   <section class="hero" id="top" aria-label="About Johannes Wong">
     <div class="container">
       <div class="hero-grid">
@@ -1158,6 +1201,12 @@ h3{
         <p>Actual product screens, historic observations, and isolated video demonstrations. Inspect the evidence and open the engineering notes.</p>
       </div>
 
+      <div class="project-index" aria-label="Jump to a project">
+        <a href="#rexport"><span class="chapter-no">01</span> REXPORT Plus <span class="chapter-arrow" aria-hidden="true">↓</span></a>
+        <a href="#reel"><span class="chapter-no">02</span> Reel Logger <span class="chapter-arrow" aria-hidden="true">↓</span></a>
+        <a href="#telegram"><span class="chapter-no">03</span> Winnie Library <span class="chapter-arrow" aria-hidden="true">↓</span></a>
+        <a href="#atlas"><span class="chapter-no">04</span> ATLAS <span class="chapter-arrow" aria-hidden="true">↓</span></a>
+      </div>
       <div class="project-stream">
         <article id="rexport" class="project-band">
           <div class="project-head">
@@ -1254,14 +1303,27 @@ h3{
           </details>
         </article>
 
-        <article id="atlas" class="project-band experimental text-only">
+        <article id="atlas" class="project-band experimental">
           <div class="project-head">
             <div class="project-status">Experimental · Offline prototype</div>
             <h3>ATLAS</h3>
           </div>
+          <div class="project-media">
+            <figure>
+              <a href="atlas-offline-overview.png" aria-label="Open full-resolution ATLAS offline prototype screenshot">
+                <img src="atlas-offline-overview.png" width="1620" height="1515" loading="lazy" alt="Actual SwiftUI ATLAS overview in offline preview with runtime disconnected and health unknown">
+                <span class="inspect-label">Inspect offline prototype <span>↗</span></span>
+              </a>
+              <figcaption>Actual SwiftUI interface in offline preview. Runtime health is unknown and disconnected; this is not evidence of reliable autonomous desktop execution.</figcaption>
+            </figure>
+          </div>
           <div class="project-body">
             <p>Local AI-assisted macOS automation prototype combining planning, controlled UI actions and state checks. Model-driven recovery and reliability remain under development.</p>
-            <p class="proof-note">Experimental, not production-ready.</p>
+            <p class="proof-note">Experimental, not production-ready. Deterministic actions and simulated final states are separate from live autonomous success.</p>
+            <details class="project-details">
+              <summary>What I learned</summary>
+              <p class="case-detail">A small local model can help plan a workflow, but each action still needs a deterministic check. A task is complete only after the final state is independently observed, not when the planner says it is done.</p>
+            </details>
           </div>
         </article>
       </div>
@@ -1285,11 +1347,42 @@ h3{
           <div class="workshop-kit-label">Offline Starter Kit</div>
           <h3>Synthetic validation exercise</h3>
           <div class="btn-group">
-            <a class="btn btn-dark" href="demo.py" download>Download synthetic exercise</a>
+            <a class="btn btn-dark" href="#debugging-lab">Try the interactive exercise ↓</a>
+            <a class="btn btn-paper-outline" href="demo.py" download>Download synthetic exercise</a>
             <a class="btn btn-paper-outline" href="synthetic_views.csv" download>Download sample CSV</a>
           </div>
           <p class="kit-note">Run <code>python3 demo.py</code> in the same folder as the CSV. The sample files demonstrate validation and testing, not production results.</p>
         </div>
+      </div>
+      <div class="lab" id="debugging-lab">
+        <div class="lab-head">
+          <div><div class="workshop-kit-label">Try it in your browser</div><h3>01 / Debugging clinic</h3><p>What should a logger do when time skips or a cumulative counter goes backwards?</p></div>
+          <span class="lab-tag">Synthetic data only</span>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-panel">
+            <h4>Inspect the input</h4>
+            <p>These are the same five synthetic observations as the downloadable exercise. Try the original data, then inject an error.</p>
+            <table class="lab-table" aria-label="Synthetic cumulative views">
+              <thead><tr><th scope="col">Time (UTC)</th><th scope="col">Views</th><th scope="col">Interval</th></tr></thead>
+              <tbody id="lab-rows">
+                <tr><td>10:00</td><td>100</td><td>—</td></tr><tr><td>10:01</td><td>120</td><td>1 min</td></tr><tr><td>10:02</td><td>145</td><td>1 min</td></tr><tr class="gap"><td>10:07</td><td>220</td><td>5 min gap</td></tr><tr><td>10:08</td><td>238</td><td>1 min</td></tr>
+              </tbody>
+            </table>
+            <div class="lab-controls">
+              <button class="primary" type="button" id="lab-validate">Run validation</button>
+              <button type="button" id="lab-bug">Inject counter reversal</button>
+              <button type="button" id="lab-reset">Reset</button>
+            </div>
+          </div>
+          <div class="lab-panel">
+            <h4>Observe the result</h4>
+            <p>Instead of trusting an AI-generated answer, test a known fixture and read the output.</p>
+            <pre class="lab-results" id="lab-output" role="status" aria-live="polite">Ready. Run validation to check the input.</pre>
+            <noscript><p>This interactive exercise needs JavaScript. The downloadable Python version works offline instead.</p></noscript>
+          </div>
+        </div>
+        <div class="lab-caption"><strong>Lesson:</strong> preserve a missing interval; reject a counter reversal. Do not invent intermediate measurements. No input is uploaded, and no AI account is required.</div>
       </div>
     </div>
   </section>
@@ -1318,9 +1411,19 @@ h3{
 (()=>{
   const header=document.getElementById('site-header');
   if(header){
-    const syncHeader=()=>header.classList.toggle('is-scrolled',window.scrollY>12);
+    const links=[...header.querySelectorAll('.nav-links a[href^="#"]')];
+    const chapters=links.map(a=>[a,document.querySelector(a.getAttribute('href'))]).filter(x=>x[1]);
+    const progress=document.getElementById('scroll-progress');
+    const syncHeader=()=>{
+      header.classList.toggle('is-scrolled',window.scrollY>12);
+      const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+      if(progress)progress.style.transform='scaleX('+Math.min(1,Math.max(0,max?window.scrollY/max:0))+')';
+      const current=chapters.filter(x=>x[1].getBoundingClientRect().top<=header.offsetHeight+24).at(-1);
+      chapters.forEach(([a])=>{if(current&&a===current[0])a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+    };
     syncHeader();
     window.addEventListener('scroll',syncHeader,{passive:true});
+    window.addEventListener('resize',syncHeader,{passive:true});
   }
   if(!('IntersectionObserver' in window)||!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;
   const targets=[...document.querySelectorAll('.education-dossier,.ledger-row,.award-entry,.project-band,.workshop-kit,.contact-grid')];
@@ -1341,6 +1444,37 @@ h3{
       observer.observe(el);
     }
   });
+})();
+</script>
+<script>
+(()=>{
+  const rows=document.getElementById('lab-rows'),output=document.getElementById('lab-output');
+  const original=[[0,100],[1,120],[2,145],[7,220],[8,238]];
+  let values=original.map(r=>r.slice());
+  const time=m=>'10:'+String(m).padStart(2,'0');
+  function render(){
+    rows.replaceChildren(...values.map(([m,v],i)=>{
+      const tr=document.createElement('tr'),delta=i?m-values[i-1][0]:0;
+      if(delta>1)tr.className='gap';
+      const cells=[time(m),String(v),i?delta+' min'+(delta>1?' gap':''):'—'];
+      for(const val of cells){const td=document.createElement('td');td.textContent=val;tr.append(td)}
+      return tr;
+    }));
+  }
+  function validate(){
+    const lines=[];
+    for(let i=1;i<values.length;i++){
+      const [a,x]=values[i-1],[b,y]=values[i];
+      if(b<=a||y<x){
+        output.textContent=lines.concat('FAIL — counter reversal or invalid timestamp at '+time(b)+'.','Reject this reading; preserve the prior verified observations.').join('\n');return;
+      }
+      lines.push(time(b)+' | +'+(y-x)+' observed in '+(b-a)+' min'+(b-a>1?' [missing interval: preserve gap]':''));
+    }
+    output.textContent=lines.concat('','PASS — 5 observed rows; no invented samples.').join('\n');
+  }
+  document.getElementById('lab-validate').addEventListener('click',validate);
+  document.getElementById('lab-bug').addEventListener('click',()=>{values[4][1]=130;render();validate()});
+  document.getElementById('lab-reset').addEventListener('click',()=>{values=original.map(r=>r.slice());render();output.textContent='Ready. Run validation to check the input.'});
 })();
 </script>
 </body>
