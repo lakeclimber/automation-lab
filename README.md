@@ -16,7 +16,7 @@ I see a problem. I build a solution. I want solutions to be simple and free, and
 
 ## Free AI tools I actually found useful
 
-[Claude, Muse, Antigravity, DeepSeek, ChatGPT, Stitch and There's An AI For That](free-ai-tools.html) — personal list with free-tier limits/warnings. More pending Winnie confirmation.
+[Free AI Tools I Actually Found Useful](free-ai-tools.html) — Claude, Muse, Antigravity, DeepSeek, ChatGPT, Stitch, Gemini, NotebookLM, Teachable Machine, Flow, Ollama/Qwen, local OCR/Vision and There's An AI For That, with beginner exercises and free-tier limits/warnings.
 
 Homepage: https://lakeclimber.github.io/automation-lab/ · Suggested topics: `local-first`, `automation`, `free-ai-tools`, `creator-analytics`, `data-validation` (repo metadata needs GitHub UI/API permission).
 
