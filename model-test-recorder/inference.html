@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-eval' 'sha384-Zw/+ePyeeqLL4bBMi3AWSN/oTpO+mc23a/ULANXS2xGNNrKkmB8pAaX4uHvpbnnY' 'sha384-LBtUZzDp17Y7UgB/KFromf1LnY7o5ls8Oxm4vEAoTM0U+JzaadctX2/buQiNHyQU' 'sha384-4Q4fzaRr/bPyBiOertaWuZ8Zn987vAWqtNLbL6h+tf/Y+flpirtyqFTd7q9ELxjS'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Isolated inference</title></head><body><script>(() => {
+  "use strict";
+  if(window.parent===window||window.origin!=="null")return;
+  const PROTOCOL="tm-recorder-v3";
+  const parentOrigin=new URL(location.href).origin;
+  const id=/^[a-f0-9]{32}$/;
+  const RUNTIMES=[
+    ["https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js","sha384-LBtUZzDp17Y7UgB/KFromf1LnY7o5ls8Oxm4vEAoTM0U+JzaadctX2/buQiNHyQU"],
+    ["https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js","sha384-4Q4fzaRr/bPyBiOertaWuZ8Zn987vAWqtNLbL6h+tf/Y+flpirtyqFTd7q9ELxjS"]
+  ];
+  let model=null, channel=null, sequence=Promise.resolve(), seen=new Set();
+  function loadScript(url,integrity){
+    return new Promise((resolve,reject)=>{
+      const script=document.createElement("script");
+      script.src=url;script.integrity=integrity;script.crossOrigin="anonymous";
+      script.referrerPolicy="no-referrer";script.onload=resolve;script.onerror=reject;
+      document.head.append(script);
+    });
+  }
+  function reply(request,ok,payload,error){
+    window.parent.postMessage({protocol:PROTOCOL,kind:"response",channel,requestId:request.requestId,ok,payload,error},parentOrigin);
+  }
+  async function handle(request){
+    if(request.action==="load"){
+      if(model){reply(request,false,null,"model");return;}
+      try{
+        await loadScript(...RUNTIMES[0]);await loadScript(...RUNTIMES[1]);
+        if(!window.tf || !window.tmImage || typeof window.tmImage.loadFromFiles!=="function")throw Error();
+        await window.tf.setBackend("cpu");
+        if(typeof window.tf.ready==="function")await window.tf.ready();
+      }catch(_){reply(request,false,null,"runtime");return;}
+      try{
+        const {modelFile,weights,metadata}=request.payload;
+        if(!(modelFile instanceof File)||!(weights instanceof File)||!(metadata instanceof File)||
+           modelFile.size>5000000||weights.size>100000000||metadata.size>256000)throw Error();
+        model=await window.tmImage.loadFromFiles(modelFile,weights,metadata);
+        const labels=model.getClassLabels(),count=model.getTotalClasses();
+        if(!Array.isArray(labels)||labels.length!==count||count<2||count>50||
+           labels.some(x=>typeof x!=="string"||x.length>200))throw Error();
+        reply(request,true,{labels,count});
+      }catch(_){reply(request,false,null,"model");}
+    }else if(request.action==="predict"){
+      let url;
+      try{
+        const {file}=request.payload;
+        if(!model||!(file instanceof File)||!file.type.startsWith("image/")||file.size>20000000)throw Error();
+        url=URL.createObjectURL(file);
+        const img=new Image();img.src=url;await img.decode();
+        if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth*img.naturalHeight>40000000)throw Error();
+        const result=await model.predict(img,false);
+        if(!Array.isArray(result)||result.length!==model.getTotalClasses()||
+          result.some(x=>!x||typeof x.className!=="string"||!Number.isFinite(x.probability)||x.probability<0||x.probability>1))throw Error();
+        reply(request,true,result.map(x=>({className:x.className,probability:x.probability})));
+      }catch(_){reply(request,false,null,"prediction");}
+      finally{if(url)URL.revokeObjectURL(url);}
+    }
+  }
+  window.addEventListener("message",event=>{
+    if(event.source!==window.parent||event.origin!==parentOrigin)return;
+    const d=event.data;
+    if(!d||typeof d!=="object"||d.protocol!==PROTOCOL||d.kind!=="request"||
+      typeof d.channel!=="string"||!id.test(d.channel)||typeof d.requestId!=="string"||!id.test(d.requestId)||
+      !["load","predict"].includes(d.action)||!d.payload||typeof d.payload!=="object")return;
+    if(channel===null){if(d.action!=="load")return;channel=d.channel;}
+    if(d.channel!==channel||seen.has(d.requestId)||seen.size>=3000)return;
+    seen.add(d.requestId);
+    sequence=sequence.then(()=>handle(d)).catch(()=>reply(d,false,null,d.action==="load"?"model":"prediction"));
+  });
+})();
+</script></body></html>

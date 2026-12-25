@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free, local-only Teachable Machine image testing recorder with CSV and confusion matrix.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; frame-src 'self'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Model Test Recorder · Automation Lab</title>
+<style>
+:root{color-scheme:light;--ink:#10231e;--muted:#526960;--paper:#f6f8f5;--line:#d7e2da;--panel:#fff;--green:#006e51;--green2:#e7f4ed;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#005c45}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e69e11;outline-offset:3px}
+button,input,select{font:inherit}
+button{padding:.68rem 1rem;border:1px solid #aec3b9;border-radius:10px;background:white;color:var(--ink);cursor:pointer;font-weight:700;min-height:44px}
+button:hover:not(:disabled){background:#eaf1eb}
+button.primary{background:var(--green);border-color:var(--green);color:white}
+button.primary:hover:not(:disabled){background:#00523d}
+button:disabled{opacity:.48;cursor:not-allowed}
+button.small{font-size:.9rem;padding:.55rem .8rem}
+main{width:min(1120px,100%);padding:28px 24px 72px;margin:auto}
+header{border-bottom:1px solid var(--line);padding:0 0 26px;margin-bottom:20px}
+.back{font-size:.91rem;text-decoration:none;font-weight:700}
+.eyebrow{text-transform:uppercase;letter-spacing:.095em;color:var(--green);font-size:.76rem;font-weight:800;margin:22px 0 7px}
+h1{font-size:clamp(2.1rem,4.7vw,3.7rem);letter-spacing:-.055em;line-height:1.04;margin:0 0 13px;max-width:850px}
+h2{font-size:1.22rem;line-height:1.28;letter-spacing:-.02em;margin:0 0 12px}
+h3{font-size:1rem;margin:0 0 10px}
+p{margin:0 0 .8rem}
+.lead{max-width:760px;color:var(--muted);font-size:1.03rem}
+.badge{display:inline-flex;border-radius:999px;background:var(--green2);color:#00513c;padding:.25rem .7rem;font-size:.82rem;font-weight:700;max-width:100%;overflow-wrap:anywhere}
+.modes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.notice{padding:12px 14px;border:1px solid #c4d9ce;background:#eef6f0;border-radius:12px;color:#264b3e;font-size:.9rem}
+.notice.error{background:#fff0e9;color:#8c2d10;border-color:#e6b7a5}
+.notice:empty{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:16px;align-items:start}
+.grid>*{min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0;box-shadow:0 6px 20px #163c2810}
+.step{display:inline-block;margin-bottom:9px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.stack{display:grid;gap:10px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+label{display:block;font-size:.9rem;font-weight:700}
+input[type=file],select{display:block;width:100%;border:1px solid #b9cbbf;border-radius:9px;min-height:44px;padding:8px;background:#fff;color:#10231e;font-size:.88rem}
+input::file-selector-button{border:0;border-radius:5px;padding:6px;background:#e9f1ec;color:#10231e;margin-right:6px}
+select{font-size:.96rem}
+fieldset{padding:0;border:0;margin:0 0 14px}
+legend{font-weight:800;margin-bottom:7px}
+[hidden]{display:none!important}
+.preview{width:100%;max-height:220px;object-fit:contain;border-radius:12px;background:#f3f7f3;border:1px solid var(--line);margin:9px 0}
+.scores{display:grid;gap:11px;margin:15px 0}
+.score{min-width:0}
+.score-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;font-size:.89rem}
+.score-name{font-weight:700;overflow-wrap:anywhere;min-width:0}
+.track{height:8px;border-radius:10px;background:#e7eee9;margin-top:5px;overflow:hidden}
+.fill{height:100%;background:#008a68;border-radius:10px}
+.winner{color:#00634a}
+.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 14px}
+.metric{background:#f3f8f4;border:1px solid #d9e6dc;border-radius:11px;padding:10px 12px;min-width:0}
+.metric dt{color:#526960;font-size:.72rem;text-transform:uppercase;font-weight:800;letter-spacing:.04em;overflow-wrap:anywhere}
+.metric dd{font-size:1.43rem;line-height:1.2;font-weight:800;margin:5px 0 0}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:9px}
+table{border-collapse:collapse;width:100%;font-size:.85rem;text-align:left;min-width:360px}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#f1f6f2;font-weight:800}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.matrix table{min-width:0}
+.matrix th:first-child{white-space:normal;max-width:190px}
+.matrix td{text-align:center;font-variant-numeric:tabular-nums}
+.matrix td.diag{background:#e1f2e8;font-weight:800}
+.record-table{max-height:270px}
+.record-table th{position:sticky;top:0}
+.record-table td:last-child{white-space:normal;overflow-wrap:anywhere}
+@media(min-width:851px){.observe-panel{position:sticky;top:16px}}
+@media(max-width:450px){.matrix th,.matrix td{padding:6px 5px;font-size:.76rem}.record-table table{min-width:300px}.record-table th,.record-table td{padding:6px 4px;font-size:.76rem;white-space:normal;overflow-wrap:anywhere}.record-table th{word-break:normal}}
+.section-gap{margin-top:22px}
+.results-panel{margin-top:16px}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-top:20px;color:var(--muted);font-size:.88rem}
+.help{font-size:.83rem;color:var(--muted)}
+.good{color:#006342;font-weight:800}.bad{color:#984227;font-weight:800}
+@media(max-width:850px){.grid{grid-template-columns:minmax(0,1fr)}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){main{padding:16px 12px 42px}.panel{padding:15px}.modes button{flex:1}.row button.primary{flex:1}.metric{padding:8px}.metric dd{font-size:1.25rem}header{padding-bottom:18px;margin-bottom:14px}}
+</style>
+<script defer src="recorder-core.js"></script>
+<script defer src="inference-bridge.js"></script>
+<script defer src="recorder-ui.js"></script>
+</head>
+<body>
+<main id="main">
+<header>
+<a class="back" href="../">← Automation Lab</a>
+<p class="eyebrow">Free teaching tool · no account</p>
+<h1>Test the model.<br>Keep the evidence.</h1>
+<p class="lead">Record a Teachable Machine image classifier's confidence scores, compare predictions with known labels and export the results to a spreadsheet. Learn whether a confident model is actually right.</p>
+<div class="modes" role="group" aria-label="Session type">
+<button id="demoMode" class="primary" aria-pressed="true">Try a synthetic demo</button>
+<button id="modelMode" aria-pressed="false">Test my own model</button>
+<span id="modeBadge" class="badge">Synthetic demo · illustrative data</span>
+</div>
+<p class="help">The demo has no network dependency. Real inference needs two pinned runtime scripts from a CDN per model session; selected files stay in a sandboxed browser frame. Use only trusted model exports and local still images. Nothing is stored after refresh.</p>
+<div id="status" class="notice" role="status" aria-live="polite"></div>
+</header>
+<div class="grid">
+<section class="panel" aria-labelledby="testHeading">
+<span class="step">01 · Prepare</span>
+<h2 id="testHeading">Test an example</h2>
+<div id="demoPane">
+<p class="muted">These scores are fixed examples, not model inference. Try correctly labelled and misleading predictions to see how testing works.</p>
+<p id="demoExample" aria-live="polite"></p>
+<button id="nextDemo">Next synthetic example</button>
+</div>
+<div id="modelPane" hidden>
+<p class="muted">In Teachable Machine choose Export Model → TensorFlow.js → Download. Unzip your export, keeping the original filenames. Standard single-weights-file image models only. Use your own trusted exports: the older pinned runtime requires dynamic JavaScript evaluation inside the isolated frame.</p>
+<fieldset class="stack">
+<legend>Choose the three export files</legend>
+<label>Model JSON<input id="modelFile" type="file" accept=".json,application/json"></label>
+<label>Weights BIN<input id="weightsFile" type="file" accept=".bin,application/octet-stream"></label>
+<label>Metadata JSON<input id="metadataFile" type="file" accept=".json,application/json"></label>
+</fieldset>
+<button id="loadModel" class="primary">Load model locally</button>
+<p class="help" id="modelState">No model loaded. A new model starts a fresh session. Label and file matching is structural, not proof that separate files came from the same trained model.</p>
+<div id="imagePane" class="section-gap" hidden>
+<label>Choose one test image<input id="imageFile" type="file" accept="image/*"></label>
+<img id="preview" class="preview" alt="Selected local test image" hidden>
+<button id="predictImage" disabled>Predict selected image</button>
+<p class="help">Choose only images you have permission to use. The picture is never included in the CSV.</p>
+</div>
+</div>
+</section>
+<section class="panel observe-panel" aria-labelledby="captureHeading">
+<span class="step">02 · Observe &amp; record</span>
+<h2 id="captureHeading">One prediction</h2>
+<p id="predictionSummary" class="muted">No prediction yet.</p>
+<div id="scores" class="scores" aria-label="Class probabilities"></div>
+<label for="expected">Expected class (optional)</label>
+<select id="expected"><option value="">Unknown or not labelled</option></select>
+<p class="help">Only labelled tests count towards accuracy. Confidence is not accuracy.</p>
+<div class="row">
+<button id="record" class="primary" disabled>Record this test</button>
+<button id="clearPending" class="small" disabled>Discard prediction</button>
+</div>
+</section>
+</div>
+<section class="panel results-panel" aria-labelledby="resultsHeading">
+<span class="step">03 · Review &amp; export</span>
+<h2 id="resultsHeading">Testing evidence <span id="sessionBadge" class="badge">Session 1</span></h2>
+<dl class="summary-grid">
+<div class="metric"><dt>Recorded tests</dt><dd id="count">0</dd></div>
+<div class="metric"><dt>Labelled</dt><dd id="labeled">0</dd></div>
+<div class="metric"><dt>Correct</dt><dd id="correct">0</dd></div>
+<div class="metric"><dt>Accuracy</dt><dd id="accuracy">—</dd></div>
+</dl>
+<p id="unknownNote" class="help">No tests recorded.</p>
+<div class="grid">
+<section>
+<h3>Confusion matrix</h3>
+<p class="muted">Rows: expected class. Columns: predicted class. Unknown labels are excluded.</p>
+<div id="matrix" class="scroll matrix" tabindex="0" role="region" aria-label="Scrollable confusion matrix"></div>
+</section>
+<section>
+<h3>Recorded tests</h3>
+<p class="muted">See every score in the downloaded CSV. On a narrow screen, swipe the table horizontally to see every column.</p>
+<div class="scroll record-table" tabindex="0" role="region" aria-label="Scrollable recorded observations">
+<table>
+<thead id="recordHead"></thead>
+<tbody id="recordRows"></tbody>
+</table>
+</div>
+</section>
+</div>
+<div class="row section-gap">
+<button id="download" class="primary" disabled>Download CSV</button>
+<button id="reset" class="small" disabled>Clear recorded results</button>
+</div>
+<p id="downloadStatus" class="help" role="status" aria-live="polite"></p>
+<p class="help">CSV includes the UTC session start and test timestamps, expected/predicted classes, correctness, and each probability as a percentage. Text that could be interpreted as a spreadsheet formula is escaped. Maximum 1,000 tests per session.</p>
+</section>
+<footer>
+<p>Independent companion inspired by the open <a href="https://github.com/googlecreativelab/teachablemachine-community/issues/452" target="_blank" rel="noopener noreferrer">Teachable Machine testing-data feature request</a>. Not built by or affiliated with Google.</p>
+<p>Use a separate, unseen test set. Test all classes under varied conditions, and never interpret confidence as overall model accuracy.</p>
+</footer>
+</main>
+</body>
+</html>
