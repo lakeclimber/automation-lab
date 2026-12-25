@@ -1,0 +1,64 @@
+{
+  "reference_tokens": 9,
+  "ocr_tokens": 9,
+  "word_errors": 6,
+  "word_error_rate": 0.6666666666666666,
+  "mean_ocr_confidence": 41.901151999999996,
+  "ocr_text": "Srl ONLY TTEM CODE ABIC Quantity 2 TOrTA 3.0",
+  "alignment": [
+    {
+      "operation": "substitution",
+      "expected": "SAMPLE",
+      "ocr": "Srl",
+      "confidence": 0.0
+    },
+    {
+      "operation": "match",
+      "expected": "ONLY",
+      "ocr": "ONLY",
+      "confidence": 42.205849
+    },
+    {
+      "operation": "substitution",
+      "expected": "ITEM",
+      "ocr": "TTEM",
+      "confidence": 50.339165
+    },
+    {
+      "operation": "match",
+      "expected": "CODE",
+      "ocr": "CODE",
+      "confidence": 79.563065
+    },
+    {
+      "operation": "substitution",
+      "expected": "AB7C",
+      "ocr": "ABIC",
+      "confidence": 35.69104
+    },
+    {
+      "operation": "substitution",
+      "expected": "QUANTITY",
+      "ocr": "Quantity",
+      "confidence": 62.117424
+    },
+    {
+      "operation": "match",
+      "expected": "2",
+      "ocr": "2",
+      "confidence": 96.095207
+    },
+    {
+      "operation": "substitution",
+      "expected": "TOTAL",
+      "ocr": "TOrTA",
+      "confidence": 0.0
+    },
+    {
+      "operation": "substitution",
+      "expected": "30.00",
+      "ocr": "3.0",
+      "confidence": 11.098618
+    }
+  ]
+}
