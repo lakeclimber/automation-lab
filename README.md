@@ -14,6 +14,12 @@ I see a problem. I build a solution. I want solutions to be simple and free, and
 | Useful messages were hard to organize for AI | REXPORT Plus: deliberate, user-selected local-first archive and export | [Published Chrome Web Store listing, v1.6.66](https://chromewebstore.google.com/detail/rexport-plus/ddfikpadidhiimlhbfjpmoefdjfimodo); clean-install and archive-preserving upgrade checks. Actual isolated offline test: [one selected synthetic chat document](rexport-selected-synthetic-chat.png) produced a [verified handoff](rexport-generated-synthetic-handoff.txt) with an unrelated document excluded. No provider submission. |
 | Keeping original files searchable can mean paying for storage | Winnie Library: existing Mac + Telegram, local OCR and hash-based deduplication | **6,000+ original-file upload receipts verified**, 23 Dec 2026 snapshot. [Actual isolated chicken search](winnie-chicken-search.png) returned one verified match in a four-record demo catalogue. Byte-for-byte restore pilots passed; the full-device trial is ongoing and not every file has been independently restored. Designed without a new paid storage subscription or per-file AI charge, not a promise of unlimited storage. |
 
+## Free AI tools I actually found useful
+
+[Free AI Tools I Actually Found Useful](free-ai-tools.html) — Claude, Muse, Antigravity, DeepSeek, ChatGPT, Stitch, Gemini, NotebookLM, Teachable Machine, Flow, Ollama/Qwen, local OCR/Vision and There's An AI For That, with beginner exercises and free-tier limits/warnings.
+
+Homepage: https://lakeclimber.github.io/automation-lab/ · Suggested topics: `local-first`, `automation`, `free-ai-tools`, `creator-analytics`, `data-validation` (repo metadata needs GitHub UI/API permission).
+
 ## Learn the method for free
 
 Try the [optional browser debugging lesson](https://lakeclimber.github.io/automation-lab/#debugging-lab). Diagnose a synthetic counter reversal, compare the rejected reading with the verified source, and validate the repaired data before accepting it.
