@@ -23,7 +23,7 @@ with sync_playwright() as pw:
  page.locator("#largeText").click()
  check("global large text active",page.evaluate("parseInt(getComputedStyle(document.body).fontSize)")>=22)
  page.set_viewport_size({"width":390,"height":844})
- for lab in ["tiny-ai","analytics-playground","learning-hub","project-builder","backup-restore","sensor-data","image-model-evaluation","adaptive-sampling"]:
+ for lab in ["tiny-ai","analytics-playground","learning-hub","project-builder","backup-restore","sensor-data","image-model-evaluation","adaptive-sampling","compare-experiments"]:
   page.goto(base+lab+"/")
   check("shared larger text on "+lab,page.evaluate("parseInt(getComputedStyle(document.body).fontSize)")>=21)
   check("larger text fits "+lab,page.evaluate("document.documentElement.scrollWidth<=innerWidth"))
@@ -51,6 +51,10 @@ with sync_playwright() as pw:
   check("adaptive sampling optional route matches audience "+str(i+1),page.locator("#optional-adaptive").is_visible()==should_adaptive)
   if should_adaptive:
    check("adaptive recommendation launch path "+str(i+1),page.locator("#optional-adaptive a").get_attribute("href")=="adaptive-sampling/")
+  should_compare=i in (2,3,5)
+  check("compare experiments optional route matches audience "+str(i+1),page.locator("#optional-compare").is_visible()==should_compare)
+  if should_compare:
+   check("compare recommendation launch path "+str(i+1),page.locator("#optional-compare a").get_attribute("href")=="compare-experiments/")
   check("optional recommendations have no duplicate header",page.locator("#optional-labs > strong").count()==1)
   for href in page.locator("#steps a").evaluate_all("els=>els.map(e=>e.href)"):
    sub=c.new_page();sub.on("pageerror",lambda e:errors.append(str(e)));res=sub.goto(href)
