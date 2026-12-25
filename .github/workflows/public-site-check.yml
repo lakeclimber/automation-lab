@@ -1,0 +1,33 @@
+name: Public site regression checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    # Do not consume private-repository Actions minutes if visibility changes.
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Checkout public source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run offline checker tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check local page links and assets
+        run: python3 scripts/check_site.py
+      - name: Run synthetic educational workshop
+        run: python3 demo.py

@@ -33,3 +33,15 @@ python3 demo.py
 The exercise uses only synthetic data, preserves missing intervals, and teaches validation and SHA-256 deduplication. It needs no paid AI, signup, network requests, or personal data.
 
 No private conversations, private phone media, credentials, private extension source or raw account exports are included in this repository. The portfolio distinguishes actual results, isolated demos, and experimental prototypes.
+
+## Verify a site change before publishing
+
+Run these checks locally with Python 3 (no additional packages needed):
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 scripts/check_site.py
+python3 demo.py
+```
+
+The site checker checks local HTML references, fragments, images (alt attribute and file presence), media posters, ordinary srcset paths, and duplicate IDs. It deliberately does not fetch external links, test full accessibility, or replace visual and deployment QA. The synthetic workshop checks the recorded time-series gaps and file-fingerprint example. The public-repository regression workflow runs on pull requests and main-branch changes, with read-only repository permissions and no scheduled jobs. If repository visibility changes to private, the job skips.
