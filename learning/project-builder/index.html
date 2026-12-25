@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'"><title>Build your first AI workflow | AI Playground</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#workspace">Skip to project builder</a>
+<header><div class="wrap">
+<div class="topline"><a href="../">← All guides</a><button id="labLargeText" aria-pressed="false">Larger text</button></div><p class="eyebrow">PROJECT PLAYGROUND · FREE · NO ACCOUNT</p>
+<h1>Build your first<br>AI workflow<span>.</span></h1><p class="intro">Connect small steps to solve a real problem. Try an AI draft, compare it with a rule-based step, and see why both need checking. Nothing leaves your browser.</p>
+<a class="start" href="#workspace">Start building ↓</a></div></header>
+<main class="wrap" id="workspace">
+<section class="card">
+<div class="section-tag">1 · PICK A PROBLEM</div><h2>What would you like to build?</h2><p>Each project uses fictional information. Start at any level, then change the test data to see what breaks.</p>
+<div id="scenario-buttons" class="scenario-grid" role="group" aria-label="Choose a project"></div><div id="problem" class="problem"></div>
+</section>
+<div class="workspace">
+<section class="card source-panel"><div class="section-tag">2 · INSPECT YOUR INPUT</div><h2>Source data</h2><p id="source-intro" class="muted"></p><div class="switch" role="group" aria-label="Choose fixture data"><button id="normal" aria-pressed="false">Clean case</button><button id="tricky" aria-pressed="true">Tricky case</button></div><div id="source-data" class="facts"></div><p id="source-note" class="subtle"></p></section>
+<section class="card build-panel"><div class="section-tag">3 · BUILD THE PROCESS</div><h2>Choose your steps</h2>
+<div class="option-set"><h3>Process node</h3><div class="option-grid" role="group" aria-label="Choose a process"><button class="choice" data-process="ai" aria-pressed="true"><span class="choice-title">✦ AI draft (simulated)</span><small>Produces a draft of claims but may invent facts. No AI service is called.</small></button><button class="choice" data-process="rule" aria-pressed="false"><span class="choice-title">⚙ Deterministic rule (real code)</span><small>Extracts or calculates known values. Same input produces same result.</small></button></div></div>
+<div class="option-set"><h3>Verification node</h3><div class="option-grid verification-options" role="group" aria-label="Choose verification"><button class="choice" data-verify="evidence" aria-pressed="true"><span class="choice-title">☑ Check evidence</span><small>Compare claims with inputs and rules.</small></button><button class="choice" data-verify="format" aria-pressed="false"><span class="choice-title">Aa Check format</span><small>Checks shapes, not truth.</small></button><button class="choice" data-verify="none" aria-pressed="false"><span class="choice-title">→ Skip checks</span><small>Quick, but unverified.</small></button></div></div>
+<h3>Connect the four nodes</h3><p class="muted">Tap Input, then Process, then Verify, then Output. Each valid adjacent pair makes a connection. Use Tab and Enter if you prefer a keyboard.</p>
+<div class="board" id="board" aria-label="Workflow node diagram"></div>
+<div class="build-actions"><button id="reset-wires">Clear connections</button><button id="run" class="primary" disabled>Run workflow →</button></div><p class="status" id="connection-status" role="status">0 of 3 links connected. Select Input to begin.</p>
+</section></div>
+<section class="card result-panel"><div class="section-tag">4 · RUN, CHECK, IMPROVE</div><h2>What happened?</h2><p class="muted">The demo runs entirely here. Inspect the claims and their evidence. Changing inputs or steps invalidates the previous result until you run again.</p>
+<div id="run-state" class="run-state" role="status" tabindex="-1">Not run yet. Connect all nodes and choose Run workflow.</div>
+<div id="result" hidden><div class="result-summary"><strong id="result-title"></strong><span id="result-details"></span></div><div id="claims" class="claims" aria-label="Output claims and verification"></div><div class="build-actions"><button id="repair" class="primary" hidden>Repair using evidence →</button><span id="repair-note" class="muted"></span></div></div>
+<aside class="takeaway"><strong>Real-world takeaway</strong><p id="lesson-note"></p></aside>
+</section>
+<details class="card"><summary>How this demonstration works</summary><p>All three projects use hand-written fictional fixtures. The deterministic process actually runs JavaScript extraction, arithmetic or a stock threshold. The AI choice displays a deterministic mock of a possible draft, not real model inference. Evidence checking compares structured claims against the exact source facts and derived values for this training fixture. Real prose requires human and source verification; no production automation is implemented here.</p></details>
+<section class="guardrail"><strong>Keep real projects safe.</strong> Before using AI with school notes, business data or creator analytics, remove personal details and secrets. Use approved tools and check permissions, source accuracy and access limits. Don't treat a confident draft as proof.</section>
+</main><footer class="wrap">Learn by building · no exam · no API calls · simulated AI, real rule code.</footer><script src="model.js"></script><script src="project.js"></script></body></html>

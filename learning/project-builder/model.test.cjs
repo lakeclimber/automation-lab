@@ -1,0 +1,13 @@
+const test=require("node:test"),assert=require("node:assert/strict"),M=require("./model.js");
+test("student mock invents a deadline when absent",()=>{const r=M.run("student",M.fixture("student","tricky"),"ai","evidence");assert.equal(r.state,"blocked");assert.equal(r.rejected,1)});
+test("student clean AI draft supported",()=>assert.equal(M.run("student",M.fixture("student","clean"),"ai","evidence").state,"verified"));
+test("student rule preserves unknown",()=>{const r=M.run("student",M.fixture("student","tricky"),"rule","evidence");assert.equal(r.unknown,1);assert.equal(r.state,"verified")});
+test("creator actual arithmetic and true zero",()=>{const r=M.run("creator",M.fixture("creator","tricky"),"rule","evidence");assert.equal(r.rows.find(x=>x.key==="delta").value,300);assert.equal(r.rows.find(x=>x.key==="comments").value,0);assert.equal(r.rows.find(x=>x.key==="saved").value,null);assert.equal(r.state,"verified")});
+test("creator AI fabricates zero and forecast",()=>{const r=M.run("creator",M.fixture("creator","tricky"),"ai","evidence");assert.equal(r.rejected,2);assert.equal(r.state,"blocked")});
+test("format check cannot certify semantic facts",()=>assert.equal(M.run("creator",M.fixture("creator","tricky"),"ai","format").state,"review"));
+test("skip check cannot certify rule",()=>assert.equal(M.run("student",M.fixture("student","clean"),"rule","none").state,"review"));
+test("business threshold actual rule and unknown eta",()=>{let r=M.run("business",M.fixture("business","tricky"),"rule","evidence");assert.equal(r.rows.find(x=>x.key==="restock").value,true);assert.equal(r.rows.find(x=>x.key==="eta").value,null);r=M.run("business",M.fixture("business","clean"),"rule","evidence");assert.equal(r.rows.find(x=>x.key==="restock").value,false)});
+test("business mock restock promise blocked",()=>assert.equal(M.run("business",M.fixture("business","tricky"),"ai","evidence").rejected,1));
+test("repair source-only corrects unknown and drops unsupported forecast",()=>{let i=M.fixture("creator","tricky"),old=M.run("creator",i,"ai","evidence"),r=M.repair("creator",i,old.claims);assert.equal(r.state,"verified");assert.equal(r.rows.find(x=>x.key==="saved").value,null);assert.ok(!r.rows.some(x=>x.key==="forecast"))});
+test("fixtures independent",()=>{let i=M.fixture("student","tricky");i.deadline="bad";assert.equal(M.fixture("student","tricky").deadline,null)});
+test("invalid cumulative reversal cannot be used as positive change",()=>{let i=M.fixture("creator","tricky");i.current=100;assert.equal(M.run("creator",i,"rule","evidence").rows.find(x=>x.key==="delta").value,null)});

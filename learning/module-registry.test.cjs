@@ -1,0 +1,30 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {modules,validateRegistry}=require("./module-registry.js");
+let pass=0;
+function test(name,fn){fn();pass++;console.log("PASS",name)}
+const copy=()=>JSON.parse(JSON.stringify(modules));
+function bad(name,mutate){test(name,()=>{const rows=copy();mutate(rows);assert.throws(()=>validateRegistry(rows))})}
+test("valid current schema",()=>assert.equal(validateRegistry(modules).length,6));
+test("five available launches",()=>assert.equal(modules.filter(r=>r.status==="available").length,5));
+test("future no launch and time unconfirmed",()=>{const m=modules.find(r=>r.status==="coming-later");assert.equal(m.path,null);assert.equal(m.minutes,null);assert.equal(m.action,null)});
+test("backup is a beginner practice with no prior gate",()=>{const m=modules.find(r=>r.id==="safe-backup");assert.equal(m.status,"available");assert.equal(m.path,"backup-restore/");assert.equal(m.level,"beginner");assert.equal(m.stage,"practice");assert.deepEqual(m.prerequisites,[])});
+bad("duplicate stable ID",r=>r[1].id=r[0].id);
+bad("unknown field",r=>r[0].unrecognised="x");
+bad("invalid audience tag",r=>r[0].audiences.push("fake"));
+bad("duplicate audience tag",r=>r[0].audiences.push(r[0].audiences[0]));
+bad("unknown level",r=>r[0].level="begin");
+bad("unknown stage",r=>r[0].stage="test");
+bad("absolute remote URL",r=>r[0].path="https://example.org/");
+bad("path traversal",r=>r[0].path="../other/");
+bad("duplicate path",r=>r[1].path=r[0].path);
+bad("future module cannot launch",r=>r[5].path="sensor-data/");
+bad("invalid status",r=>r[5].status="ready");
+bad("inverted estimate",r=>r[1].minutes=[20,5]);
+bad("empty available action",r=>r[1].action=" ");
+bad("unknown prerequisite",r=>r[1].prerequisites=["ghost"]);
+bad("available cannot depend on future",r=>r[1].prerequisites=["sensor-data"]);
+bad("self prerequisite",r=>r[1].prerequisites=["tiny-model"]);
+bad("cycle across same stage",r=>{r[1].prerequisites=["analytics"];r[2].prerequisites=["tiny-model"]});
+test("new legitimate future entry accepted without renderer edit",()=>{const r=copy();r.push({...r[5],id:"other-planned",title:"Another module",prerequisites:["tiny-model"]});assert.equal(validateRegistry(r).length,7)});
+console.log(pass+" registry checks passed");

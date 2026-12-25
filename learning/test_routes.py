@@ -3,7 +3,7 @@ from pathlib import Path
 from functools import partial
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 p=Path(__file__).resolve().parent
 class H(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
@@ -23,7 +23,7 @@ with sync_playwright() as pw:
  page.locator("#largeText").click()
  check("global large text active",page.evaluate("parseInt(getComputedStyle(document.body).fontSize)")>=22)
  page.set_viewport_size({"width":390,"height":844})
- for lab in ["tiny-ai","analytics-playground","learning-hub"]:
+ for lab in ["tiny-ai","analytics-playground","learning-hub","project-builder","backup-restore"]:
   page.goto(base+lab+"/")
   check("shared larger text on "+lab,page.evaluate("parseInt(getComputedStyle(document.body).fontSize)")>=21)
   check("larger text fits "+lab,page.evaluate("document.documentElement.scrollWidth<=innerWidth"))
@@ -33,7 +33,11 @@ with sync_playwright() as pw:
  page.set_viewport_size({"width":1200,"height":900})
  for i,title in enumerate(["Explore patterns","Make everyday","Understand instead","Make better content","Save time","Build, test"]):
   page.locator("#audience button").nth(i).click()
-  check("tailored guide "+str(i+1),title in page.locator("#routeTitle").inner_text() and page.locator("#steps a").count()==3 and page.locator("#tools a").count()>=1 and page.locator("#audience button[aria-pressed=true]").count()==1)
+  check("tailored guide "+str(i+1),title in page.locator("#routeTitle").inner_text() and page.locator("#steps a").count()==(3 if i<2 else 4) and page.locator("#tools a").count()>=1 and page.locator("#audience button[aria-pressed=true]").count()==1)
+  should_backup=i in (1,3,4,5)
+  check("backup optional route matches audience "+str(i+1),page.locator("#optional-backup").is_visible()==should_backup)
+  if should_backup:
+   check("backup recommendation launch path "+str(i+1),page.locator("#optional-backup a").get_attribute("href")=="backup-restore/")
   for href in page.locator("#steps a").evaluate_all("els=>els.map(e=>e.href)"):
    sub=c.new_page();sub.on("pageerror",lambda e:errors.append(str(e)));res=sub.goto(href)
    check("linked experiment "+href.split(base)[-1],res and res.status==200)
@@ -46,10 +50,15 @@ with sync_playwright() as pw:
     if "scenario=business" in href:
      check("business prompt scenario","customer" in sub.locator("#prompt-text").inner_text())
      sub.locator("[data-prompt=limit]").click();check("business response does not invent availability","Unknown: actual stock" in sub.locator("#response-text").inner_text())
+   if "project-builder/" in href:
+    expected_project=href.split("scenario=")[-1] if "scenario=" in href else "student"
+    check("project suggested scenario "+expected_project,sub.locator("[data-project][aria-pressed=true]").get_attribute("data-project")==expected_project)
    sub.close()
  page.locator("#audience button").nth(0).click()
  page.locator("#steps a").first.click()
- page.locator("a",has_text="All guides").click()
+ with page.expect_navigation(wait_until="load"):
+  page.locator("a",has_text="All guides").click()
+ expect(page.locator("#routeTitle")).to_have_text("Explore patterns with a trusted adult")
  check("chosen guide survives returning from an experiment",page.locator("#routeTitle").inner_text()=="Explore patterns with a trusted adult")
  page.locator("#audience button").nth(3).click()
  check("Flow adult eligibility stated", "18+" in page.locator("#tools").inner_text())
@@ -59,7 +68,9 @@ with sync_playwright() as pw:
  page.wait_for_timeout(200)
  check("mobile direct route scrolls to the lesson",page.locator("#lesson").evaluate("e=>e.getBoundingClientRect().top>=-5 && e.getBoundingClientRect().top<40"))
  check("mobile direct route focuses the lesson",page.evaluate("document.activeElement.id")== "lesson")
- page.locator("a",has_text="All guides").click()
+ with page.expect_navigation(wait_until="load"):
+  page.locator("a",has_text="All guides").click()
+ expect(page.locator("#routeTitle")).to_have_text("Understand instead of copying")
  check("student guide restored",page.locator("#routeTitle").inner_text()=="Understand instead of copying")
  for w in [320,390,768,1200]:
   page.set_viewport_size({"width":w,"height":900});check("no overflow "+str(w),page.evaluate("document.documentElement.scrollWidth<=innerWidth"))
