@@ -52,9 +52,23 @@
     },
     {
       id:"image-evaluation", title:"Evaluate an image classifier", icon:"▧",
-      description:"Planned: test a classifier on separate image examples and inspect where its predictions fail. This module is not built yet.",
+      description:"Train a local classifier on generated shapes, test unseen colour variations and inspect its mistakes, abstentions and the effect of shortcut learning.",
+      stage:"practice", level:"intermediate", audiences:["younger","students","creators","builders"],
+      path:"image-model-evaluation/", status:"available", prerequisites:["foundations"],
+      minutes:[10,15], action:"Train and evaluate images"
+    },
+    {
+      id:"adaptive-sampling", title:"Choose when to check data", icon:"◷",
+      description:"Compare fixed timers and a causal adaptive timer on fictional cumulative counts. Change the budget, rate and freshness cap, then inspect calls, errors and missed bursts.",
+      stage:"practice", level:"intermediate", audiences:["students","creators","builders"],
+      path:"adaptive-sampling/", status:"available", prerequisites:["foundations"],
+      minutes:[8,15], action:"Compare sampling timers"
+    },
+    {
+      id:"compare-experiments", title:"Compare two experiments", icon:"⇆",
+      description:"Planned: compare controlled experiments and repeat measurements, separate variability from effects, and explain what the evidence can and cannot support. Not built yet.",
       stage:"build", level:"advanced", audiences:["builders"],
-      path:null, status:"coming-later", prerequisites:["tiny-model"],
+      path:null, status:"coming-later", prerequisites:["foundations"],
       minutes:null, action:null
     }
   ];

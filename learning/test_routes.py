@@ -23,7 +23,7 @@ with sync_playwright() as pw:
  page.locator("#largeText").click()
  check("global large text active",page.evaluate("parseInt(getComputedStyle(document.body).fontSize)")>=22)
  page.set_viewport_size({"width":390,"height":844})
- for lab in ["tiny-ai","analytics-playground","learning-hub","project-builder","backup-restore","sensor-data"]:
+ for lab in ["tiny-ai","analytics-playground","learning-hub","project-builder","backup-restore","sensor-data","image-model-evaluation","adaptive-sampling"]:
   page.goto(base+lab+"/")
   check("shared larger text on "+lab,page.evaluate("parseInt(getComputedStyle(document.body).fontSize)")>=21)
   check("larger text fits "+lab,page.evaluate("document.documentElement.scrollWidth<=innerWidth"))
@@ -42,6 +42,15 @@ with sync_playwright() as pw:
   check("sensor optional route matches audience "+str(i+1),page.locator("#optional-sensor").is_visible()==should_sensor)
   if should_sensor:
    check("sensor recommendation launch path "+str(i+1),page.locator("#optional-sensor a").get_attribute("href")=="sensor-data/")
+  should_image=i in (0,2,3,5)
+  check("image evaluation optional route matches audience "+str(i+1),page.locator("#optional-image").is_visible()==should_image)
+  if should_image:
+   check("image recommendation launch path "+str(i+1),page.locator("#optional-image a").get_attribute("href")=="image-model-evaluation/")
+   if i==0:check("children recommendation is adult-guided with no personal pictures","trusted adult" in page.locator("#optional-image").inner_text() and "No camera or personal pictures" in page.locator("#optional-image").inner_text())
+  should_adaptive=i in (2,3,5)
+  check("adaptive sampling optional route matches audience "+str(i+1),page.locator("#optional-adaptive").is_visible()==should_adaptive)
+  if should_adaptive:
+   check("adaptive recommendation launch path "+str(i+1),page.locator("#optional-adaptive a").get_attribute("href")=="adaptive-sampling/")
   check("optional recommendations have no duplicate header",page.locator("#optional-labs > strong").count()==1)
   for href in page.locator("#steps a").evaluate_all("els=>els.map(e=>e.href)"):
    sub=c.new_page();sub.on("pageerror",lambda e:errors.append(str(e)));res=sub.goto(href)

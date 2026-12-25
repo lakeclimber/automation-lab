@@ -3,3 +3,5 @@
 @media(max-width:620px){.wrap{padding:13px}.card{padding:14px}.levels,.settings-grid,.faults{grid-template-columns:1fr}.levels button{padding:11px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.latest{grid-template-columns:1fr}.actions button{flex:1 1 100%}.hero-row{align-items:flex-start}.plot-wrap{padding:8px}.legend{font-size:.83em;gap:6px}.table-wrap table{font-size:.84em}.stats strong{font-size:1.45em}}
 
 @media(max-width:620px){.plot-wrap svg .axis-tick{font-size:16px}body.large .plot-wrap svg .axis-tick{font-size:19px}.jump-results{flex:1 1 100%}}
+
+@media(max-width:620px){.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}.legend span{overflow-wrap:anywhere;line-height:1.35}}
