@@ -17,14 +17,28 @@
     build:["03 · Build","Use what you learned to design a small tested project."]
   };
   const byId=new Map(rows.map(r=>[r.id,r]));
+  const stateKey="ai-catalog-filters-v1";
+  const resumeKey="ai-last-opened-lab-v1";
+  const levelControl=id("catalog-level"), statusControl=id("catalog-status");
   let active="all";
+  function restore(){try{
+    const saved=JSON.parse(sessionStorage.getItem(stateKey)||"{}");
+    if(["all","guide"].includes(saved.active))active=saved.active;
+    if(["all",...api.levels].includes(saved.level))levelControl.value=saved.level;
+    if(["all","available","coming-later"].includes(saved.status))statusControl.value=saved.status;
+    id("catalog-pathway").open=saved.pathway===true;
+  }catch{}}
+  restore();
+  function persist(){
+    try{sessionStorage.setItem(stateKey,JSON.stringify({active,level:levelControl.value,status:statusControl.value,pathway:id("catalog-pathway").open}))}catch{}
+  }
   let audience=api.audiences.includes(host.dataset.currentAudience)?host.dataset.currentAudience:"students";
   const chosen=()=>rows.filter(row=>(active==="all"||row.audiences.includes(audience))&&(id("catalog-level").value==="all"||row.level===id("catalog-level").value)&&(id("catalog-status").value==="all"||row.status===id("catalog-status").value));
   const time=row=>row.minutes?row.minutes[0]===row.minutes[1]?row.minutes[0]+" min (estimate)":row.minutes[0]+"–"+row.minutes[1]+" min (estimate)":"Time to be confirmed";
   const prerequisites=row=>row.prerequisites.length?row.prerequisites.map(x=>byId.get(x).title).join(", "):"No prior experience needed";
   function renderPathway(){
     const container=id("pathway-stages");container.replaceChildren();
-    const visible=rows.filter(m=>active==="all"||m.audiences.includes(audience));
+    const visible=chosen();
     api.stages.forEach(stage=>{
       const group=el("li",null,"path-stage");group.append(el("h4",stageMeta[stage][0]),el("p",stageMeta[stage][1]));
       const list=el("ul");
@@ -37,6 +51,31 @@
       });
       group.append(list);container.append(group);
     });
+  }
+  function renderResume(){
+    const host=id("session-resume");host.replaceChildren();host.hidden=true;
+    let saved;
+    try{saved=JSON.parse(sessionStorage.getItem(resumeKey)||"null")}catch{return}
+    if(!saved||typeof saved!=="object")return;
+    const last=rows.find(r=>r.status==="available"&&r.path===saved.path);
+    if(!last)return;
+    const foundationTopics=["ai-basics","prompting","verify","ai-safety","check-sources","prompt-source"];
+    const promptCases=["plant","beginner","everyday","creator","business"];
+    const projectCases=["student","creator","business"];
+    let path=last.path;
+    if(path==="learning-hub/"){
+      if(promptCases.includes(saved.scenario))path+="?scenario="+saved.scenario;
+      if(foundationTopics.includes(saved.topic))path+="#"+saved.topic;
+    }else if(path==="project-builder/"&&projectCases.includes(saved.scenario))path+="?scenario="+saved.scenario;
+    host.append(el("p","THIS TAB ONLY","tag"),el("h2","Pick up where you left off"));
+    const actions=el("div",null,"resume-actions");
+    actions.append(link("Reopen "+last.title+" →",path,"resume-primary"));
+    const fits=rows.filter(r=>r.status==="available"&&r.audiences.includes(audience));
+    const pos=fits.findIndex(r=>r.id===last.id);
+    const next=fits.slice(pos+1).find(r=>r.id!==last.id)||fits.find(r=>r.id!==last.id);
+    if(next)actions.append(link("Try next: "+next.title+" →",next.path,"resume-next"));
+    host.append(actions,el("p","Remembers the last lab opened in this tab, not completion or experiment settings. The next suggestion follows your chosen guide; explore in any order.","small"));
+    host.hidden=false;
   }
   function render(){
     const found=chosen(), available=found.filter(x=>x.status==="available").length;
@@ -60,12 +99,14 @@
       card.append(future?el("p","Planned · not available to open yet","module-launch disabled"):link(row.action+" →",row.path,"module-launch"));
       grid.append(card);
     }
-    id("catalog-empty").hidden=found.length!==0;renderPathway();
+    id("catalog-empty").hidden=found.length!==0;renderPathway();renderResume();persist();
   }
+  id("catalog-pathway").addEventListener("toggle",persist);
   id("catalog-all").onclick=()=>{active="all";render()};
   id("catalog-guide").onclick=()=>{active="guide";render()};
   id("catalog-level").onchange=render;id("catalog-status").onchange=render;
   id("catalog-reset").onclick=()=>{active="all";id("catalog-level").value="all";id("catalog-status").value="all";render();id("catalog-all").focus()};
-  document.addEventListener("ai-guide-change",event=>{if(api.audiences.includes(event.detail?.id)){audience=event.detail.id;render()}});
+  document.addEventListener("ai-guide-change",event=>{if(api.audiences.includes(event.detail?.id)){if(event.detail.restored)restore();audience=event.detail.id;render()}});
+  window.addEventListener("pageshow",event=>{if(event.persisted){restore();const current=host.dataset.currentAudience;if(api.audiences.includes(current))audience=current;render()}});
   render();
 })();

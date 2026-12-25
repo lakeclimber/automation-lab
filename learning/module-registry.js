@@ -44,10 +44,17 @@
       minutes:[5,12], action:"Try a verified restore"
     },
     {
-      id:"sensor-data", title:"Collect sensor data", icon:"⌁",
-      description:"Planned: inspect sample readings, handle missing values and compare a recorded measurement with its source. This module is not built yet.",
+      id:"sensor-data", title:"Collect reliable sensor data", icon:"⌁",
+      description:"Measure a fictional agriculture sensor, change sampling intervals, compare quality-checked readings and a moving mean, and test a deterministic threshold only when the input is reliable.",
+      stage:"practice", level:"intermediate", audiences:["students","builders"],
+      path:"sensor-data/", status:"available", prerequisites:["foundations"],
+      minutes:[8,18], action:"Try the sensor lab"
+    },
+    {
+      id:"image-evaluation", title:"Evaluate an image classifier", icon:"▧",
+      description:"Planned: test a classifier on separate image examples and inspect where its predictions fail. This module is not built yet.",
       stage:"build", level:"advanced", audiences:["builders"],
-      path:null, status:"coming-later", prerequisites:["analytics"],
+      path:null, status:"coming-later", prerequisites:["tiny-model"],
       minutes:null, action:null
     }
   ];

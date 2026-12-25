@@ -23,7 +23,7 @@ with sync_playwright() as pw:
  page.locator("#largeText").click()
  check("global large text active",page.evaluate("parseInt(getComputedStyle(document.body).fontSize)")>=22)
  page.set_viewport_size({"width":390,"height":844})
- for lab in ["tiny-ai","analytics-playground","learning-hub","project-builder","backup-restore"]:
+ for lab in ["tiny-ai","analytics-playground","learning-hub","project-builder","backup-restore","sensor-data"]:
   page.goto(base+lab+"/")
   check("shared larger text on "+lab,page.evaluate("parseInt(getComputedStyle(document.body).fontSize)")>=21)
   check("larger text fits "+lab,page.evaluate("document.documentElement.scrollWidth<=innerWidth"))
@@ -38,12 +38,24 @@ with sync_playwright() as pw:
   check("backup optional route matches audience "+str(i+1),page.locator("#optional-backup").is_visible()==should_backup)
   if should_backup:
    check("backup recommendation launch path "+str(i+1),page.locator("#optional-backup a").get_attribute("href")=="backup-restore/")
+  should_sensor=i in (2,5)
+  check("sensor optional route matches audience "+str(i+1),page.locator("#optional-sensor").is_visible()==should_sensor)
+  if should_sensor:
+   check("sensor recommendation launch path "+str(i+1),page.locator("#optional-sensor a").get_attribute("href")=="sensor-data/")
+  check("optional recommendations have no duplicate header",page.locator("#optional-labs > strong").count()==1)
   for href in page.locator("#steps a").evaluate_all("els=>els.map(e=>e.href)"):
    sub=c.new_page();sub.on("pageerror",lambda e:errors.append(str(e)));res=sub.goto(href)
    check("linked experiment "+href.split(base)[-1],res and res.status==200)
    if "#" in href:
     tid=href.split("#")[-1];expected=sub.evaluate("(id)=>window.AI_CURRICULUM.find(t=>t.id===id).title",tid)
     check("selected intended topic "+tid,sub.locator("#title").inner_text()==expected)
+    if "scenario=everyday" in href:
+     check("everyday prompt scenario","fictional community library notice" in sub.locator("#prompt-text").inner_text())
+     sub.locator("[data-prompt=format]").click();check("everyday response makes useful next steps","10 am" in sub.locator("#response-text").inner_text() and "membership card" in sub.locator("#response-text").inner_text())
+     sub.locator("[data-prompt=limit]").click();check("everyday response flags missing details","Unknown: closing time" in sub.locator("#response-text").inner_text())
+    if "scenario=beginner" in href:
+     check("beginner prompt scenario","clouds form" in sub.locator("#prompt-text").inner_text())
+     sub.locator("[data-prompt=format]").click();check("beginner response explains process","evaporates" in sub.locator("#response-text").inner_text() and "condenses" in sub.locator("#response-text").inner_text())
     if "scenario=creator" in href:
      check("creator prompt scenario",sub.locator("#prompt-text").inner_text().startswith("Plan a video"))
      sub.locator("[data-prompt=format]").click();check("creator response uses shots","Wide shot" in sub.locator("#response-text").inner_text())
