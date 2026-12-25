@@ -87,7 +87,7 @@ with sync_playwright() as pw:
     check("visible reset restores all three filters",state(p)==("false","all","all") and len(ids(p))==9)
     check("reset leaves guide choice intact",p.locator("#audience button").nth(1).get_attribute("aria-pressed")=="true")
     # Each existing lab gets a real route, touch/keyboard target, responsive boundary and prior state check.
-    paths=["learning-hub/","tiny-ai/","analytics-playground/","project-builder/","backup-restore/","sensor-data/","image-model-evaluation/","adaptive-sampling/"]
+    paths=["learning-hub/","tiny-ai/","analytics-playground/","project-builder/","backup-restore/","sensor-data/","image-model-evaluation/","adaptive-sampling/","compare-experiments/"]
     for path in paths:
         p.locator("#catalog-level").select_option("all")
         p.locator("#catalog-status").select_option("available")
@@ -145,6 +145,14 @@ with sync_playwright() as pw:
             check("390px adaptive may be worse than fixed","11 min later" in p.locator("#result-summary").inner_text() and "7 min later" in p.locator("#result-summary").inner_text() and p.evaluate("document.activeElement.id")=="results")
             p.locator("[data-scenario=missing]").tap();p.locator("#run").tap()
             check("390px adaptive explicitly marks missing reads",p.locator("#log tr.missing").count()>0 and p.locator("#log tr.missing").first.locator("td").nth(1).inner_text()=="—")
+        elif path=="compare-experiments/":
+            check("compare starts without invented result",p.locator("#results").is_hidden() and p.locator("#jump").is_disabled())
+            p.locator("#confound").tap()
+            check("390px compare identifies confound","clip length" in p.locator("#design").inner_text())
+            p.locator("#match").tap();p.locator("#run").tap();p.locator("#jump").tap()
+            check("390px compare measures fair pair","-25.0 pp" in p.locator("#summary").inner_text() and p.evaluate("document.activeElement.id")=="results")
+            p.locator("#cross").tap()
+            check("390px cross sample calculates reversal","reverses" in p.locator("#cross-summary").inner_text() and "+25.0 pp" in p.locator("#cross-chart").inner_text())
         ret.focus()
         with p.expect_navigation(wait_until="load"):p.keyboard.press("Enter")
         check(path+" keyboard return keeps filters",state(p)==("false","all","available"))
@@ -203,6 +211,21 @@ with sync_playwright() as pw:
     check("adaptive resume names module and not completion",p.locator(".resume-primary").get_attribute("href")=="adaptive-sampling/" and "not completion" in p.locator("#session-resume").inner_text())
     go(p,p.locator(".resume-primary"),"tap")
     check("adaptive resume starts fresh experiment",p.locator("#results").is_hidden() and p.locator("[data-scenario=burst]").get_attribute("aria-pressed")=="true")
+    go(p,p.locator(".all-guides"),"tap")
+    # Actual creator compare route from advanced filter, genuine zero vs unavailable, return and resume.
+    p.locator("#catalog-level").select_option("advanced")
+    check("creator advanced guide now recommends compare and project",ids(p)==["project-builder","compare-experiments"] and p.locator("#optional-compare").is_visible())
+    go(p,p.locator("#optional-compare a"),"tap")
+    check("390px creator compare opens with larger text",p.url.startswith(BASE+"compare-experiments/") and p.locator("#labLargeText").get_attribute("aria-pressed")=="true")
+    p.locator("#missing").tap();p.locator("#zero").tap();p.locator("#rerun").tap()
+    check("390px compare distinguishes genuine zero and missing","A: 0.0%" in p.locator("#trial-chart .trial-row").first.inner_text() and "B: 0.0%" in p.locator("#trial-chart .trial-row").first.inner_text() and "Missing" in p.locator("#trial-chart .trial-row").nth(1).inner_text() and "5/6" in p.locator("#summary").inner_text())
+    for w in (320,390,768,1200):layout(p,w,"compare after actual run")
+    p.set_viewport_size({"width":390,"height":844})
+    go(p,p.locator(".all-guides"),"tap")
+    check("compare return preserves creator guide, larger text and advanced filter",p.locator("#audience button").nth(3).get_attribute("aria-pressed")=="true" and p.locator("#largeText").get_attribute("aria-pressed")=="true" and state(p)==("true","advanced","available"))
+    check("compare resume names module and not completion",p.locator(".resume-primary").get_attribute("href")=="compare-experiments/" and "not completion" in p.locator("#session-resume").inner_text())
+    go(p,p.locator(".resume-primary"),"tap")
+    check("compare resume starts fresh experiment",p.locator("#results").is_hidden() and not p.locator("#missing").is_checked() and p.locator("#seed").input_value()=="11")
     go(p,p.locator(".all-guides"),"tap")
     # Browser back and reload.
     p.locator("#catalog-level").select_option("intermediate")

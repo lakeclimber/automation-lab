@@ -66,10 +66,10 @@
     },
     {
       id:"compare-experiments", title:"Compare two experiments", icon:"⇆",
-      description:"Planned: compare controlled experiments and repeat measurements, separate variability from effects, and explain what the evidence can and cannot support. Not built yet.",
-      stage:"build", level:"advanced", audiences:["builders"],
-      path:null, status:"coming-later", prerequisites:["foundations"],
-      minutes:null, action:null
+      description:"Compare two fictional video hooks, match conditions, repeat measured trials, inspect missing results, then see how changing the sample can reverse a winner.",
+      stage:"build", level:"advanced", audiences:["students","creators","builders"],
+      path:"compare-experiments/", status:"available", prerequisites:["foundations"],
+      minutes:[8,15], action:"Compare controlled experiments"
     }
   ];
   const keys = ["id","title","icon","description","stage","level","audiences","path","status","prerequisites","minutes","action"];
