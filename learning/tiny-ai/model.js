@@ -1,0 +1,7 @@
+"use strict";(function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.TinyModel=factory();})(globalThis,function(){
+const dataset=[["fruit","apple banana"],["fruit","apple pear"],["fruit","banana orange"],["fruit","pear orange"],["transport","car bus"],["transport","train car"],["transport","bus bicycle"],["transport","bicycle train"]];
+function tokens(text){return String(text).toLowerCase().match(/[a-z]+/g)||[];}
+function train(rows){const labels=[...new Set(rows.map(r=>r[0]))].sort();if(labels.length<2)throw Error("Need at least two labels");const words=new Set(),counts={},totals={},docs={};for(const l of labels){counts[l]={};totals[l]=0;docs[l]=0;}for(const [l,text] of rows){docs[l]++;for(const w of tokens(text)){words.add(w);counts[l][w]=(counts[l][w]||0)+1;totals[l]++;}}return{labels,words,counts,totals,docs,n:rows.length};}
+function predict(m,text){const all=tokens(text),known=all.filter(x=>m.words.has(x)),unknown=all.filter(x=>!m.words.has(x));if(!known.length)return{label:null,scores:[],known,unknown};const logs=m.labels.map(l=>Math.log(m.docs[l]/m.n)+known.reduce((a,w)=>a+Math.log(((m.counts[l][w]||0)+1)/(m.totals[l]+m.words.size)),0));const max=Math.max(...logs),exp=logs.map(v=>Math.exp(v-max)),sum=exp.reduce((a,v)=>a+v,0);const scores=m.labels.map((l,i)=>({label:l,score:exp[i]/sum})).sort((a,b)=>b.score-a.score||a.label.localeCompare(b.label));return{label:Math.abs(scores[0].score-scores[1].score)<1e-9?null:scores[0].label,scores,known,unknown};}
+return{dataset,train,predict};
+});

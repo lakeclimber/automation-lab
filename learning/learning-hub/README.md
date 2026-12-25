@@ -1,0 +1,3 @@
+# AI Learning Hub: visual-first foundation labs
+Six self-contained educational browser labs. Six original hands-on mini experiments are prioritised over collapsed optional practice questions. No chatbot, login, private data, download, paid service, or external runtime. All data and responses are clearly simulated within the browser. The curriculum remains expandable via the data file and per-topic experiments; responsive navigation, search, local progress, larger text, keyboard controls, notes, and verified learning-resource links remain.
+Run: serve this directory with Python's local HTTP server and open index.html. To run browser QA with Playwright installed locally: python3 test_visual.py or set CHROME_EXECUTABLE to an installed Chromium/Chrome executable.
