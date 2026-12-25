@@ -12,8 +12,10 @@ function node(tag,text,cls){const n=document.createElement(tag);n.textContent=te
 function link(label,url,cls){const a=node("a",label,cls);a.href=url;if(url.startsWith("https://"))a.rel="noopener noreferrer";return a}
 const backupWhy={everyday:"Keep a recoverable copy of an important note.",creators:"Check that an exported file can really be restored, using our fictional sample.",business:"Verify a separate copy of business records without using real customer data.",builders:"Learn how a byte-level integrity check catches a same-size alteration."};
 const sensorWhy={students:"Practise measuring a fictional agriculture sensor with timestamps, units and quality flags.",builders:"Test reliable sensor sampling, calibration and a deterministic threshold when input quality permits."};
+const imageWhy={younger:"With a trusted adult, try sorting fictional shapes by example. No camera or personal pictures.",students:"Test examples that were not used for training and see whether colour shortcuts cause errors.",creators:"See how colour and shape affect a visual classifier; then check what its results actually support.",builders:"Inspect prototype distances, held-out confusion counts, uncertainty and shortcut failure."};
+const adaptiveWhy={students:"Compare sampling error and delay on fictional counts.",creators:"See when slower check-ins miss sudden growth; no live analytics.",builders:"Test a causal timer versus fixed polling; inspect the accuracy/call trade-off."};
 function optionalPractice(guide){
- const rows=[["optional-backup",backupWhy[guide.id],"Backup & restore a sample →","backup-restore/"],["optional-sensor",sensorWhy[guide.id],"Collect reliable sensor data →","sensor-data/"]];
+ const rows=[["optional-backup",backupWhy[guide.id],"Backup & restore a sample →","backup-restore/"],["optional-sensor",sensorWhy[guide.id],"Collect reliable sensor data →","sensor-data/"],["optional-image",imageWhy[guide.id],"Evaluate an image classifier →","image-model-evaluation/"],["optional-adaptive",adaptiveWhy[guide.id],"Choose when to check data →","adaptive-sampling/"]];
  e("optional-labs").hidden=rows.every(row=>!row[1]);
  for(const [id,why,label,path] of rows){const host=e(id);host.replaceChildren();host.hidden=!why;if(why)host.append(link(label,path),node("p",why,"small"))}
 }
