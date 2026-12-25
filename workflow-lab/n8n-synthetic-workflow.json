@@ -1,0 +1,122 @@
+{
+  "name": "Synthetic chat validation - learning lab",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "n1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const sample=[{id:\"m01\",timestamp:\"2026-01-01T09:00:00Z\",text:\"Try the lesson\"},{id:\"m02\",timestamp:\"2026-01-01T09:01:00Z\",text:\"Check the result\"}];\nfunction fixture(name){let records=sample.map(x=>({...x}));switch(name){case \"clean\":break;case \"duplicate\":records.push({...records[0]});break;case \"conflict\":records.push({...records[0],text:\"Different content\"});break;case \"missing\":records.pop();break;case \"invalid\":records[1].timestamp=\"not-a-date\";break;default:throw new Error(\"Unknown scenario\");}return {source:\"synthetic\",expected_ids:[\"m01\",\"m02\"],records};}\nfunction validate(input){\n const valid=[],invalid=[];\n for(const [index,row] of input.records.entries()){\n const validTime=typeof row.timestamp===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(row.timestamp)&&Number.isFinite(Date.parse(row.timestamp))&&new Date(row.timestamp).toISOString()===row.timestamp.replace(\"Z\",\".000Z\");\n if(typeof row.id!==\"string\"||!row.id||!validTime||typeof row.text!==\"string\"){invalid.push({index,id:typeof row.id===\"string\"?row.id:null,reason:\"Missing ID/text or invalid UTC timestamp\"});continue;}\n valid.push({id:row.id,timestamp:row.timestamp,text:row.text});\n }\n return {...input,valid,invalid};\n}\nfunction dedup(state){\n const seen=new Map(),conflicts=new Set();let duplicates=0;\n for(const row of state.valid){\n  if(!seen.has(row.id)){seen.set(row.id,row);continue;}\n  if(JSON.stringify(seen.get(row.id))===JSON.stringify(row))duplicates++;\n  else conflicts.add(row.id);\n }\n return {...state,unique:Array.from(seen.values()).filter(x=>!conflicts.has(x.id)),duplicates,conflicts:[...conflicts]};\n}\nfunction verify(state){\n const ids=new Set(state.unique.map(v=>v.id)),expected=new Set(state.expected_ids);\n const missing=state.expected_ids.filter(id=>!ids.has(id)),unexpected=state.unique.filter(x=>!expected.has(x.id)).map(x=>x.id);\n const ok=!state.invalid.length&&!state.conflicts.length&&!missing.length&&!unexpected.length;\n return {source:\"synthetic\",status:ok?\"verified_fixture\":\"needs_review\",ready_to_download:ok,received:state.records.length,unique:state.unique.length,duplicates_removed:state.duplicates,invalid:state.invalid,conflicting_ids:state.conflicts,missing_expected_ids:missing,unexpected_ids:unexpected,records:state.unique};\n}\nfunction run(name){return verify(dedup(validate(fixture(name))));}\n\nreturn [{json:fixture(\"duplicate\")}];"
+      },
+      "id": "n2",
+      "name": "Synthetic input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const sample=[{id:\"m01\",timestamp:\"2026-01-01T09:00:00Z\",text:\"Try the lesson\"},{id:\"m02\",timestamp:\"2026-01-01T09:01:00Z\",text:\"Check the result\"}];\nfunction fixture(name){let records=sample.map(x=>({...x}));switch(name){case \"clean\":break;case \"duplicate\":records.push({...records[0]});break;case \"conflict\":records.push({...records[0],text:\"Different content\"});break;case \"missing\":records.pop();break;case \"invalid\":records[1].timestamp=\"not-a-date\";break;default:throw new Error(\"Unknown scenario\");}return {source:\"synthetic\",expected_ids:[\"m01\",\"m02\"],records};}\nfunction validate(input){\n const valid=[],invalid=[];\n for(const [index,row] of input.records.entries()){\n const validTime=typeof row.timestamp===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(row.timestamp)&&Number.isFinite(Date.parse(row.timestamp))&&new Date(row.timestamp).toISOString()===row.timestamp.replace(\"Z\",\".000Z\");\n if(typeof row.id!==\"string\"||!row.id||!validTime||typeof row.text!==\"string\"){invalid.push({index,id:typeof row.id===\"string\"?row.id:null,reason:\"Missing ID/text or invalid UTC timestamp\"});continue;}\n valid.push({id:row.id,timestamp:row.timestamp,text:row.text});\n }\n return {...input,valid,invalid};\n}\nfunction dedup(state){\n const seen=new Map(),conflicts=new Set();let duplicates=0;\n for(const row of state.valid){\n  if(!seen.has(row.id)){seen.set(row.id,row);continue;}\n  if(JSON.stringify(seen.get(row.id))===JSON.stringify(row))duplicates++;\n  else conflicts.add(row.id);\n }\n return {...state,unique:Array.from(seen.values()).filter(x=>!conflicts.has(x.id)),duplicates,conflicts:[...conflicts]};\n}\nfunction verify(state){\n const ids=new Set(state.unique.map(v=>v.id)),expected=new Set(state.expected_ids);\n const missing=state.expected_ids.filter(id=>!ids.has(id)),unexpected=state.unique.filter(x=>!expected.has(x.id)).map(x=>x.id);\n const ok=!state.invalid.length&&!state.conflicts.length&&!missing.length&&!unexpected.length;\n return {source:\"synthetic\",status:ok?\"verified_fixture\":\"needs_review\",ready_to_download:ok,received:state.records.length,unique:state.unique.length,duplicates_removed:state.duplicates,invalid:state.invalid,conflicting_ids:state.conflicts,missing_expected_ids:missing,unexpected_ids:unexpected,records:state.unique};\n}\nfunction run(name){return verify(dedup(validate(fixture(name))));}\n\nreturn [{json:validate($input.first().json)}];"
+      },
+      "id": "n3",
+      "name": "Validate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const sample=[{id:\"m01\",timestamp:\"2026-01-01T09:00:00Z\",text:\"Try the lesson\"},{id:\"m02\",timestamp:\"2026-01-01T09:01:00Z\",text:\"Check the result\"}];\nfunction fixture(name){let records=sample.map(x=>({...x}));switch(name){case \"clean\":break;case \"duplicate\":records.push({...records[0]});break;case \"conflict\":records.push({...records[0],text:\"Different content\"});break;case \"missing\":records.pop();break;case \"invalid\":records[1].timestamp=\"not-a-date\";break;default:throw new Error(\"Unknown scenario\");}return {source:\"synthetic\",expected_ids:[\"m01\",\"m02\"],records};}\nfunction validate(input){\n const valid=[],invalid=[];\n for(const [index,row] of input.records.entries()){\n const validTime=typeof row.timestamp===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(row.timestamp)&&Number.isFinite(Date.parse(row.timestamp))&&new Date(row.timestamp).toISOString()===row.timestamp.replace(\"Z\",\".000Z\");\n if(typeof row.id!==\"string\"||!row.id||!validTime||typeof row.text!==\"string\"){invalid.push({index,id:typeof row.id===\"string\"?row.id:null,reason:\"Missing ID/text or invalid UTC timestamp\"});continue;}\n valid.push({id:row.id,timestamp:row.timestamp,text:row.text});\n }\n return {...input,valid,invalid};\n}\nfunction dedup(state){\n const seen=new Map(),conflicts=new Set();let duplicates=0;\n for(const row of state.valid){\n  if(!seen.has(row.id)){seen.set(row.id,row);continue;}\n  if(JSON.stringify(seen.get(row.id))===JSON.stringify(row))duplicates++;\n  else conflicts.add(row.id);\n }\n return {...state,unique:Array.from(seen.values()).filter(x=>!conflicts.has(x.id)),duplicates,conflicts:[...conflicts]};\n}\nfunction verify(state){\n const ids=new Set(state.unique.map(v=>v.id)),expected=new Set(state.expected_ids);\n const missing=state.expected_ids.filter(id=>!ids.has(id)),unexpected=state.unique.filter(x=>!expected.has(x.id)).map(x=>x.id);\n const ok=!state.invalid.length&&!state.conflicts.length&&!missing.length&&!unexpected.length;\n return {source:\"synthetic\",status:ok?\"verified_fixture\":\"needs_review\",ready_to_download:ok,received:state.records.length,unique:state.unique.length,duplicates_removed:state.duplicates,invalid:state.invalid,conflicting_ids:state.conflicts,missing_expected_ids:missing,unexpected_ids:unexpected,records:state.unique};\n}\nfunction run(name){return verify(dedup(validate(fixture(name))));}\n\nreturn [{json:dedup($input.first().json)}];"
+      },
+      "id": "n4",
+      "name": "Deduplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const sample=[{id:\"m01\",timestamp:\"2026-01-01T09:00:00Z\",text:\"Try the lesson\"},{id:\"m02\",timestamp:\"2026-01-01T09:01:00Z\",text:\"Check the result\"}];\nfunction fixture(name){let records=sample.map(x=>({...x}));switch(name){case \"clean\":break;case \"duplicate\":records.push({...records[0]});break;case \"conflict\":records.push({...records[0],text:\"Different content\"});break;case \"missing\":records.pop();break;case \"invalid\":records[1].timestamp=\"not-a-date\";break;default:throw new Error(\"Unknown scenario\");}return {source:\"synthetic\",expected_ids:[\"m01\",\"m02\"],records};}\nfunction validate(input){\n const valid=[],invalid=[];\n for(const [index,row] of input.records.entries()){\n const validTime=typeof row.timestamp===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(row.timestamp)&&Number.isFinite(Date.parse(row.timestamp))&&new Date(row.timestamp).toISOString()===row.timestamp.replace(\"Z\",\".000Z\");\n if(typeof row.id!==\"string\"||!row.id||!validTime||typeof row.text!==\"string\"){invalid.push({index,id:typeof row.id===\"string\"?row.id:null,reason:\"Missing ID/text or invalid UTC timestamp\"});continue;}\n valid.push({id:row.id,timestamp:row.timestamp,text:row.text});\n }\n return {...input,valid,invalid};\n}\nfunction dedup(state){\n const seen=new Map(),conflicts=new Set();let duplicates=0;\n for(const row of state.valid){\n  if(!seen.has(row.id)){seen.set(row.id,row);continue;}\n  if(JSON.stringify(seen.get(row.id))===JSON.stringify(row))duplicates++;\n  else conflicts.add(row.id);\n }\n return {...state,unique:Array.from(seen.values()).filter(x=>!conflicts.has(x.id)),duplicates,conflicts:[...conflicts]};\n}\nfunction verify(state){\n const ids=new Set(state.unique.map(v=>v.id)),expected=new Set(state.expected_ids);\n const missing=state.expected_ids.filter(id=>!ids.has(id)),unexpected=state.unique.filter(x=>!expected.has(x.id)).map(x=>x.id);\n const ok=!state.invalid.length&&!state.conflicts.length&&!missing.length&&!unexpected.length;\n return {source:\"synthetic\",status:ok?\"verified_fixture\":\"needs_review\",ready_to_download:ok,received:state.records.length,unique:state.unique.length,duplicates_removed:state.duplicates,invalid:state.invalid,conflicting_ids:state.conflicts,missing_expected_ids:missing,unexpected_ids:unexpected,records:state.unique};\n}\nfunction run(name){return verify(dedup(validate(fixture(name))));}\n\nreturn [{json:verify($input.first().json)}];"
+      },
+      "id": "n5",
+      "name": "Verify",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic input": {
+      "main": [
+        [
+          {
+            "node": "Validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate": {
+      "main": [
+        [
+          {
+            "node": "Deduplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate": {
+      "main": [
+        [
+          {
+            "node": "Verify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
