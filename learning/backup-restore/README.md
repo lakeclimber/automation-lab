@@ -1,0 +1,9 @@
+# Backup & Restore Lab · AI Playground
+Standalone review candidate for `learning/backup-restore/`. It preserves the original three-level lab and actual SHA-256 computation, with a visual pipeline and shared larger-text preference. Progress from creating a simulated in-memory secondary copy (easy), downloading the exact fictional sample/receipt and selecting a local returned sample (intermediate), to detecting a one-byte alteration without a size change (advanced). SHA matching supplies evidence of sample-byte identity, not full archive completeness.
+
+Only the fictional generated sample should be selected. File selection is local, max 10 MiB (about 10.5 MB); over-limit files are rejected before reading bytes. The sample is neither encrypted nor transmitted. The in-memory slot is not persistent storage, no real Telegram copy is made, and choosing a local file does not establish where it was stored. Telegram is at most a secondary copy: cloud chats are not end-to-end encrypted, access loss/deletion/service changes are risks, and its normal and Bot API limits differ. Never rely on it alone.
+
+Serve with a secure browser context (HTTPS or localhost), e.g. `python3 -m http.server 8000` and open `http://localhost:8000`. The return link `../index.html` intentionally targets the audience hub after integration; it is not installed in this standalone copy. No live account, network operations, payment or publication.
+
+## Checks
+Run `python3 test_browser.py` using Python with Playwright installed; optionally set CHROME_EXECUTABLE to a local browser. Set SCREENSHOTS=1 only to save local synthetic previews. The tests cover actual downloads, SHA-256 equality against Python, same-size local and generated tampering, sample size limits, visual recovery stages, keyboard, mobile widths, larger text and return-link target. Actual physical-device and novice tests remain outstanding.

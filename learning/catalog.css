@@ -1,0 +1,27 @@
+/* Registry-backed library: retains the front door's colour/type system. */
+.catalog{padding:24px}.catalog h2{font-size:1.7rem;line-height:1.18;margin:8px 0}
+.catalog-intro{max-width:68ch}.catalog-controls{background:white;border:1px solid #bad4c2;border-radius:16px;padding:16px;margin:16px 0}
+.catalog-choice{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.catalog-controls button,.catalog-controls select,.catalog-empty button{font:inherit;min-height:48px;border:1px solid #789685;border-radius:9px;padding:8px 12px;background:white;color:#17342a;max-width:100%}
+.catalog-controls button,.catalog-empty button{font-weight:700;cursor:pointer}.catalog-controls button[aria-pressed=true]{background:#126346;color:white;border-color:#126346}
+.catalog-selects{display:flex;flex-wrap:wrap;gap:12px}.catalog-selects label{display:flex;flex-direction:column;gap:4px;font-weight:650;min-width:0;flex:1 1 185px}
+.catalog-controls button:focus-visible,.catalog-controls select:focus-visible,.catalog-empty button:focus-visible,.catalog a:focus-visible,.catalog summary:focus-visible{outline:3px solid #98612b;outline-offset:3px}
+.catalog-summary{font-weight:650;color:#426e52}.catalog-pathway{margin:12px 0 18px;background:#eaf2e8;border:1px solid #bad4c2;border-radius:14px;padding:14px}
+.catalog-pathway summary{font-weight:750;cursor:pointer;min-height:44px;padding:7px 0}.pathway-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));list-style:none;gap:12px;padding:0;margin:12px 0 0}
+.path-stage{min-width:0;background:#fff;border:1px solid #bad4c2;border-radius:12px;padding:14px}.path-stage h4{margin:0;font-size:1.1em}.path-stage p{margin:6px 0;color:#426e52}.path-stage ul{padding-left:20px;margin:8px 0}
+.path-stage a,.module-launch{color:#126346;font-weight:750;overflow-wrap:anywhere}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;align-items:stretch}
+.module-card{display:flex;flex-direction:column;gap:8px;background:white;border:1px solid #bad4c2;border-radius:16px;padding:20px;min-width:0;overflow-wrap:anywhere}
+.module-card.future{background:#f7f5ed;border-style:dashed}.module-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.module-meta .icon{font-size:2.3rem;line-height:1}
+.module-badge{font-size:.75em;font-weight:750;color:#0e573f;background:#e4f0e4;padding:4px 9px;border-radius:6px}.module-badge.pending{background:#f0e8d5;color:#65480e}
+.module-card h3{font-size:1.35rem;line-height:1.2;margin:0}.module-card p{margin:0;font-size:.92em}.module-card .tag{font-size:.75em;letter-spacing:.045em}
+.module-prereq{font-weight:650;color:#426e52}.module-fit{font-weight:700;color:#126346;font-size:.82em!important}
+.module-details{font-size:.91em}.module-details summary{cursor:pointer;min-height:36px;padding-top:6px;font-weight:650}.module-details p{padding-bottom:6px}
+.module-launch{display:block;padding:10px 0;min-height:48px;margin-top:auto;font-size:1em}.module-launch.disabled{color:#65480e;border-top:1px solid #d7c9ad;font-size:.88em}
+.catalog-empty{background:white;border:1px solid #bad4c2;border-radius:12px;padding:16px}
+.catalog [hidden]{display:none!important}
+@media(max-width:470px){.catalog{padding:16px}.catalog-controls,.module-card{padding:14px}.catalog-choice button{flex:1 1 120px}.catalog-selects label{flex-basis:100%}}
+
+.catalog-jump{display:inline-block;min-height:48px;padding:9px 14px;background:#d9efbe;border:1px solid #d9efbe;color:#17342a;font-weight:750;border-radius:8px;text-decoration:none}.catalog-jump:focus-visible{outline:3px solid white;outline-offset:4px}.catalog:focus-visible{outline:3px solid #438d61;outline-offset:-3px}
+
+.optional-recommendation{background:#edf5e9;border:1px solid #bfd6c0;border-radius:10px;margin:12px 0;padding:10px 12px;overflow-wrap:anywhere}.optional-recommendation[hidden]{display:none!important}.optional-recommendation a{color:#126346;font-weight:750;display:inline-block;min-height:44px;align-content:center}.optional-recommendation p{margin:0;color:#52695d}
