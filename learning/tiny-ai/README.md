@@ -1,0 +1,2 @@
+# Tiny browser AI classifier
+Actual multinomial Naive Bayes training and inference on eight original fictional fruit/transport examples. No third-party package, model weights or network. It uses normalized model scores, abstains when all words are unseen or tied, and demonstrates how incorrect training labels change results. Not a general-purpose AI tutor, and scores are not real-world accuracy. Run `node --test model.test.cjs` and serve the directory locally to try the browser exercise.

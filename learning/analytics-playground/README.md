@@ -1,0 +1,2 @@
+# Analytics Playground
+Visual-first local lesson, no accounts, API calls or paid service. Switch methods and conditions, watch the pipeline and log. Clear screenshot uses recorded real Tesseract data; blur behavior, API lag and permission error are explicitly synthetic simulations. DOM extraction reads the actual synthetic fixture. Mock API response is not real data. Missing differs from true zero. The original under-the-hood controls remain accessible. Use a local static server to open index.html.

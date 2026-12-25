@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>AI Learning Hub · Try it Lab</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#lesson">Skip to experiment</a>
+<header class="hero"><div class="wrap">
+<div class="topline"><a href="../index.html">← All guides</a><button id="font" aria-pressed="false">Larger text</button></div>
+<p class="eyebrow"><span class="status-dot"></span> FREE · NO ACCOUNT · YOUR BROWSER</p>
+<h1>Learn AI by doing<span class="accent">.</span></h1><p class="lede">Try small, real-world experiments. Change a setting, see what happens, and learn why. No chatbot account, downloads or exam required.</p>
+<div class="hero-bottom"><a class="primary cta" href="#lesson">Try your first experiment ↓</a><span>For beginners, older adults &amp; younger learners with a trusted adult.</span></div>
+</div></header>
+<main class="wrap layout">
+<aside class="sidebar card"><h2>Explore the map</h2><label class="label" for="search">Find a topic</label><input id="search" type="search" autocomplete="off" placeholder="e.g. prompt">
+<div id="syllabus" class="syllabus"></div><div class="progress"><div class="progress-title"><strong>Your experiments</strong><span id="progress" role="status"></span></div><div class="meter" aria-hidden="true"><div id="meterfill"></div></div></div>
+<p class="muted small">Progress stays on this device. No data leaves the page.</p><button id="reset" class="quiet">Reset local progress</button>
+<section class="links"><h3>Try a real lab</h3><ul><li><a href="../tiny-ai/">Train a small model</a></li><li><a href="../analytics-playground/">Collect data three ways</a></li></ul></section><details class="links"><summary>More learning resources</summary><ul><li><a href="https://lakeclimber.github.io/automation-lab/model-test-recorder/">Model testing</a></li><li><a href="https://lakeclimber.github.io/automation-lab/#debugging-lab">Data validation</a></li><li><a href="https://lakeclimber.github.io/automation-lab/free-ai-tools.html">Free AI tools guide</a></li><li><a href="https://lakeclimber.github.io/telebackup/">Backup guide</a></li></ul></details>
+</aside>
+<div id="lesson" class="main-content" tabindex="-1">
+<section class="card lesson-head"><div class="lesson-label" id="meta"></div><h2 id="title"></h2><p class="problem" id="problem"></p></section>
+<section class="card experiment-card"><div class="section-label"><span class="live-mark"></span> HANDS-ON EXPERIMENT <span id="done-tag"></span></div>
+<div id="experiment"></div><p id="experiment-status" role="status" class="feedback">Try the controls to see what changes.</p><div class="takeaway"><div class="takeaway-icon" aria-hidden="true">↳</div><div><strong>What you just learned</strong><p id="takeaway"></p></div></div></section>
+<section class="card compact"><h2>Why it works</h2><ul id="notes"></ul><details><summary>See a worked example</summary><div class="example" id="example"></div></details><div id="sources" class="sources"></div></section>
+<section class="card compact"><details id="practice"><summary>Optional practice · 3 questions</summary><p class="muted">Check your understanding, only if you want to. Your experiment progress is separate.</p><div id="questions"></div></details><div class="bottom-nav"><button id="prev">← Previous topic</button><button id="next" class="primary">Next experiment →</button></div></section>
+<section class="safe-note"><strong>Learn safely.</strong> All experiments use fictional examples inside this browser. No AI services are contacted. Children should use external AI tools with a trusted adult. Never share passwords, codes or identifying details.</section>
+</div></main>
+<footer class="wrap foot">Built to help anyone learn useful AI skills, one experiment at a time.</footer>
+<script src="curriculum.js"></script><script src="experiments.js"></script><script src="hub.js"></script></body></html>
