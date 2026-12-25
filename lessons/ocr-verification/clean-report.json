@@ -1,0 +1,64 @@
+{
+  "reference_tokens": 9,
+  "ocr_tokens": 9,
+  "word_errors": 0,
+  "word_error_rate": 0.0,
+  "mean_ocr_confidence": 94.469023,
+  "ocr_text": "SAMPLE ONLY ITEM CODE AB7C QUANTITY 2 TOTAL 30.00",
+  "alignment": [
+    {
+      "operation": "match",
+      "expected": "SAMPLE",
+      "ocr": "SAMPLE",
+      "confidence": 96.138603
+    },
+    {
+      "operation": "match",
+      "expected": "ONLY",
+      "ocr": "ONLY",
+      "confidence": 96.438416
+    },
+    {
+      "operation": "match",
+      "expected": "ITEM",
+      "ocr": "ITEM",
+      "confidence": 95.934486
+    },
+    {
+      "operation": "match",
+      "expected": "CODE",
+      "ocr": "CODE",
+      "confidence": 92.710243
+    },
+    {
+      "operation": "match",
+      "expected": "AB7C",
+      "ocr": "AB7C",
+      "confidence": 83.465179
+    },
+    {
+      "operation": "match",
+      "expected": "QUANTITY",
+      "ocr": "QUANTITY",
+      "confidence": 95.930756
+    },
+    {
+      "operation": "match",
+      "expected": "2",
+      "ocr": "2",
+      "confidence": 96.646645
+    },
+    {
+      "operation": "match",
+      "expected": "TOTAL",
+      "ocr": "TOTAL",
+      "confidence": 96.242012
+    },
+    {
+      "operation": "match",
+      "expected": "30.00",
+      "ocr": "30.00",
+      "confidence": 96.714867
+    }
+  ]
+}
