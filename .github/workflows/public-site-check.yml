@@ -31,3 +31,11 @@ jobs:
         run: python3 scripts/check_site.py
       - name: Run synthetic educational workshop
         run: python3 demo.py
+      - name: Check model recorder logic when present
+        if: ${{ hashFiles('model-test-recorder/recorder-core.test.cjs') != '' }}
+        working-directory: model-test-recorder
+        run: node --test recorder-core.test.cjs recorder-ui.test.cjs inference-bridge.test.cjs
+      - name: Check OCR lesson when present
+        if: ${{ hashFiles('lessons/ocr-verification/test_ocr_verify.py') != '' }}
+        working-directory: lessons/ocr-verification
+        run: python3 -m unittest -v
