@@ -6,6 +6,22 @@ I see a problem. I build a solution. I want solutions to be simple and free, and
 
 [**Personal portfolio and real project evidence**](https://lakeclimber.github.io/) · [LinkedIn](https://www.linkedin.com/in/johannes-wong-66ab38345/) · [Instagram](https://www.instagram.com/lakeclimber/)
 
+## Start here: free interactive Learning Centre
+
+[**Open the Learning Centre →**](https://lakeclimber.github.io/automation-lab/learning/)
+
+Choose a guide for your goal, then explore nine browser-based playgrounds. Change inputs, see what happens, and learn from the result rather than answering exam-style questions. No account, paid AI, or real Instagram requests are required for the playgrounds.
+
+| If you want to… | Try this |
+|---|---|
+| Understand how AI learns | [Explore AI foundations](https://lakeclimber.github.io/automation-lab/learning/learning-hub/) · [Train a tiny text model](https://lakeclimber.github.io/automation-lab/learning/tiny-ai/) |
+| Collect and validate information | [Compare screenshots, DOM and API data](https://lakeclimber.github.io/automation-lab/learning/analytics-playground/) · [Build a workflow](https://lakeclimber.github.io/automation-lab/learning/project-builder/) · [Verify a backup](https://lakeclimber.github.io/automation-lab/learning/backup-restore/) |
+| Test and improve a solution | [Sensor data](https://lakeclimber.github.io/automation-lab/learning/sensor-data/) · [Image model evaluation](https://lakeclimber.github.io/automation-lab/learning/image-model-evaluation/) · [Adaptive sampling](https://lakeclimber.github.io/automation-lab/learning/adaptive-sampling/) · [Compare two experiments](https://lakeclimber.github.io/automation-lab/learning/compare-experiments/) |
+
+The labs use fictional examples, including simulated model predictions and analytics. The tiny text model trains in the page. Nothing in a fictional exercise proves the same result in a real deployment.
+
+If you try a lab, useful feedback is the module, device/browser, what you tried, what you expected, and what happened. Please use fictional examples and do not include passwords, account IDs, or private data in public issues.
+
 ## Three problems, three tools
 
 | Problem | What I built | Evidence and status |
